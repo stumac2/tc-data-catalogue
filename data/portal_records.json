@@ -5080,7 +5080,7 @@
  },
  {
   "title": "Total population",
-  "description": "Total population by district, from DOSM. Mapped on the portal under Population.",
+  "description": "Total population by district. Source: DOSM, Current Population Estimates by Administrative District (2024). District population by sex, age group and ethnicity. Census 2020 is the baseline; inter-censal years are mid-year estimates.",
   "theme": "social",
   "keywords": [
    "total",
@@ -5094,7 +5094,7 @@
   "time_end": "2024-12-31",
   "update_frequency": "annual",
   "source_code": "dosm",
-  "access_url": "https://open.dosm.gov.my",
+  "access_url": "https://www.dosm.gov.my/portal-main/release-content/current-population-estimates-2025",
   "format": "csv",
   "licence": "gov-open",
   "sensitivity": "public",
@@ -5104,7 +5104,7 @@
   "unit": null,
   "value_min": null,
   "value_max": null,
-  "ai_confidence": 0.55,
+  "ai_confidence": 0.85,
   "status": "draft",
   "geo": [
    "MYS"
@@ -5113,7 +5113,7 @@
  },
  {
   "title": "Population density",
-  "description": "Population density by district, from DOSM. Mapped on the portal under Population.",
+  "description": "Population density by district. Source: DOSM, Current Population Estimates by Administrative District (2024). District population by sex, age group and ethnicity. Census 2020 is the baseline; inter-censal years are mid-year estimates.",
   "theme": "social",
   "keywords": [
    "population",
@@ -5127,7 +5127,7 @@
   "time_end": "2024-12-31",
   "update_frequency": "annual",
   "source_code": "dosm",
-  "access_url": "https://open.dosm.gov.my",
+  "access_url": "https://www.dosm.gov.my/portal-main/release-content/current-population-estimates-2025",
   "format": "csv",
   "licence": "gov-open",
   "sensitivity": "public",
@@ -5137,7 +5137,7 @@
   "unit": "/km²",
   "value_min": null,
   "value_max": null,
-  "ai_confidence": 0.55,
+  "ai_confidence": 0.85,
   "status": "draft",
   "geo": [
    "MYS"
@@ -5146,7 +5146,7 @@
  },
  {
   "title": "Sex ratio (males per 100 females)",
-  "description": "Sex ratio (males per 100 females) by district, from DOSM. Mapped on the portal under Population.",
+  "description": "Sex ratio (males per 100 females) by district. Source: DOSM, Current Population Estimates by Administrative District (2024). District population by sex, age group and ethnicity. Census 2020 is the baseline; inter-censal years are mid-year estimates.",
   "theme": "social",
   "keywords": [
    "sex",
@@ -5163,7 +5163,7 @@
   "time_end": "2024-12-31",
   "update_frequency": "annual",
   "source_code": "dosm",
-  "access_url": "https://open.dosm.gov.my",
+  "access_url": "https://www.dosm.gov.my/portal-main/release-content/current-population-estimates-2025",
   "format": "csv",
   "licence": "gov-open",
   "sensitivity": "public",
@@ -5173,7 +5173,7 @@
   "unit": null,
   "value_min": null,
   "value_max": null,
-  "ai_confidence": 0.55,
+  "ai_confidence": 0.85,
   "status": "draft",
   "geo": [
    "MYS"
@@ -5182,7 +5182,7 @@
  },
  {
   "title": "Youth population share",
-  "description": "Youth population share by district, from DOSM. Mapped on the portal under Population.",
+  "description": "Youth population share by district. Source: DOSM, Current Population Estimates by Administrative District (2024). District population by sex, age group and ethnicity. Census 2020 is the baseline; inter-censal years are mid-year estimates.",
   "theme": "social",
   "keywords": [
    "youth",
@@ -5197,7 +5197,7 @@
   "time_end": "2024-12-31",
   "update_frequency": "annual",
   "source_code": "dosm",
-  "access_url": "https://open.dosm.gov.my",
+  "access_url": "https://www.dosm.gov.my/portal-main/release-content/current-population-estimates-2025",
   "format": "csv",
   "licence": "gov-open",
   "sensitivity": "public",
@@ -5207,7 +5207,7 @@
   "unit": "%",
   "value_min": null,
   "value_max": null,
-  "ai_confidence": 0.55,
+  "ai_confidence": 0.85,
   "status": "draft",
   "geo": [
    "MYS"
@@ -5216,7 +5216,7 @@
  },
  {
   "title": "Working-age (15-64) share",
-  "description": "Working-age (15-64) share by district, from DOSM. Mapped on the portal under Population.",
+  "description": "Working-age (15-64) share by district. Source: DOSM, Current Population Estimates by Administrative District (2024). District population by sex, age group and ethnicity. Census 2020 is the baseline; inter-censal years are mid-year estimates.",
   "theme": "social",
   "keywords": [
    "working",
@@ -5232,7 +5232,7 @@
   "time_end": "2024-12-31",
   "update_frequency": "annual",
   "source_code": "dosm",
-  "access_url": "https://open.dosm.gov.my",
+  "access_url": "https://www.dosm.gov.my/portal-main/release-content/current-population-estimates-2025",
   "format": "csv",
   "licence": "gov-open",
   "sensitivity": "public",
@@ -5242,7 +5242,7 @@
   "unit": "%",
   "value_min": null,
   "value_max": null,
-  "ai_confidence": 0.55,
+  "ai_confidence": 0.85,
   "status": "draft",
   "geo": [
    "MYS"
@@ -5251,7 +5251,7 @@
  },
  {
   "title": "Elderly population share",
-  "description": "Elderly population share by district, from DOSM. Mapped on the portal under Population.",
+  "description": "Elderly population share by district. Source: DOSM, Current Population Estimates by Administrative District (2024). District population by sex, age group and ethnicity. Census 2020 is the baseline; inter-censal years are mid-year estimates.",
   "theme": "social",
   "keywords": [
    "elderly",
@@ -5266,7 +5266,7 @@
   "time_end": "2024-12-31",
   "update_frequency": "annual",
   "source_code": "dosm",
-  "access_url": "https://open.dosm.gov.my",
+  "access_url": "https://www.dosm.gov.my/portal-main/release-content/current-population-estimates-2025",
   "format": "csv",
   "licence": "gov-open",
   "sensitivity": "public",
@@ -5276,7 +5276,7 @@
   "unit": "%",
   "value_min": null,
   "value_max": null,
-  "ai_confidence": 0.55,
+  "ai_confidence": 0.85,
   "status": "draft",
   "geo": [
    "MYS"
@@ -5285,7 +5285,7 @@
  },
  {
   "title": "Age dependency ratio",
-  "description": "Age dependency ratio by district, from DOSM. Mapped on the portal under Population.",
+  "description": "Age dependency ratio by district. Source: DOSM, Current Population Estimates by Administrative District (2024). District population by sex, age group and ethnicity. Census 2020 is the baseline; inter-censal years are mid-year estimates.",
   "theme": "social",
   "keywords": [
    "age",
@@ -5301,7 +5301,7 @@
   "time_end": "2024-12-31",
   "update_frequency": "annual",
   "source_code": "dosm",
-  "access_url": "https://open.dosm.gov.my",
+  "access_url": "https://www.dosm.gov.my/portal-main/release-content/current-population-estimates-2025",
   "format": "csv",
   "licence": "gov-open",
   "sensitivity": "public",
@@ -5311,7 +5311,7 @@
   "unit": null,
   "value_min": null,
   "value_max": null,
-  "ai_confidence": 0.55,
+  "ai_confidence": 0.85,
   "status": "draft",
   "geo": [
    "MYS"
@@ -5320,7 +5320,7 @@
  },
  {
   "title": "Ageing index (elderly per 100 youth)",
-  "description": "Ageing index (elderly per 100 youth) by district, from DOSM. Mapped on the portal under Population.",
+  "description": "Ageing index (elderly per 100 youth) by district. Source: DOSM, Current Population Estimates by Administrative District (2024). District population by sex, age group and ethnicity. Census 2020 is the baseline; inter-censal years are mid-year estimates.",
   "theme": "social",
   "keywords": [
    "ageing",
@@ -5337,7 +5337,7 @@
   "time_end": "2024-12-31",
   "update_frequency": "annual",
   "source_code": "dosm",
-  "access_url": "https://open.dosm.gov.my",
+  "access_url": "https://www.dosm.gov.my/portal-main/release-content/current-population-estimates-2025",
   "format": "csv",
   "licence": "gov-open",
   "sensitivity": "public",
@@ -5347,7 +5347,7 @@
   "unit": null,
   "value_min": null,
   "value_max": null,
-  "ai_confidence": 0.55,
+  "ai_confidence": 0.85,
   "status": "draft",
   "geo": [
    "MYS"
@@ -5356,7 +5356,7 @@
  },
  {
   "title": "Malay population share",
-  "description": "Malay population share by district, from DOSM. Mapped on the portal under Ethnicity.",
+  "description": "Malay population share by district. Source: DOSM, Population and Housing Census of Malaysia 2020: Administrative District (2020). Next census round expected 2030.",
   "theme": "social",
   "keywords": [
    "malay",
@@ -5370,9 +5370,9 @@
   "spatial_resolution": "district",
   "time_start": "2020-01-01",
   "time_end": "2020-12-31",
-  "update_frequency": "annual",
+  "update_frequency": "decennial",
   "source_code": "dosm",
-  "access_url": "https://open.dosm.gov.my",
+  "access_url": "https://www.dosm.gov.my/portal-main/release-content/key-findings-population-and-housing-census-of-malaysia-2020-administrative-district",
   "format": "csv",
   "licence": "gov-open",
   "sensitivity": "public",
@@ -5382,7 +5382,7 @@
   "unit": "%",
   "value_min": null,
   "value_max": null,
-  "ai_confidence": 0.55,
+  "ai_confidence": 0.85,
   "status": "draft",
   "geo": [
    "MYS"
@@ -5391,7 +5391,7 @@
  },
  {
   "title": "Chinese population share",
-  "description": "Chinese population share by district, from DOSM. Mapped on the portal under Ethnicity.",
+  "description": "Chinese population share by district. Source: DOSM, Population and Housing Census of Malaysia 2020: Administrative District (2020). Next census round expected 2030.",
   "theme": "social",
   "keywords": [
    "chinese",
@@ -5405,9 +5405,9 @@
   "spatial_resolution": "district",
   "time_start": "2020-01-01",
   "time_end": "2020-12-31",
-  "update_frequency": "annual",
+  "update_frequency": "decennial",
   "source_code": "dosm",
-  "access_url": "https://open.dosm.gov.my",
+  "access_url": "https://www.dosm.gov.my/portal-main/release-content/key-findings-population-and-housing-census-of-malaysia-2020-administrative-district",
   "format": "csv",
   "licence": "gov-open",
   "sensitivity": "public",
@@ -5417,7 +5417,7 @@
   "unit": "%",
   "value_min": null,
   "value_max": null,
-  "ai_confidence": 0.55,
+  "ai_confidence": 0.85,
   "status": "draft",
   "geo": [
    "MYS"
@@ -5426,7 +5426,7 @@
  },
  {
   "title": "Indian population share",
-  "description": "Indian population share by district, from DOSM. Mapped on the portal under Ethnicity.",
+  "description": "Indian population share by district. Source: DOSM, Population and Housing Census of Malaysia 2020: Administrative District (2020). Next census round expected 2030.",
   "theme": "social",
   "keywords": [
    "indian",
@@ -5440,9 +5440,9 @@
   "spatial_resolution": "district",
   "time_start": "2020-01-01",
   "time_end": "2020-12-31",
-  "update_frequency": "annual",
+  "update_frequency": "decennial",
   "source_code": "dosm",
-  "access_url": "https://open.dosm.gov.my",
+  "access_url": "https://www.dosm.gov.my/portal-main/release-content/key-findings-population-and-housing-census-of-malaysia-2020-administrative-district",
   "format": "csv",
   "licence": "gov-open",
   "sensitivity": "public",
@@ -5452,7 +5452,7 @@
   "unit": "%",
   "value_min": null,
   "value_max": null,
-  "ai_confidence": 0.55,
+  "ai_confidence": 0.85,
   "status": "draft",
   "geo": [
    "MYS"
@@ -5461,7 +5461,7 @@
  },
  {
   "title": "Other Bumiputera share",
-  "description": "Other Bumiputera share by district, from DOSM. Mapped on the portal under Ethnicity.",
+  "description": "Other Bumiputera share by district. Source: DOSM, Population and Housing Census of Malaysia 2020: Administrative District (2020). Next census round expected 2030.",
   "theme": "social",
   "keywords": [
    "other",
@@ -5475,9 +5475,9 @@
   "spatial_resolution": "district",
   "time_start": "2020-01-01",
   "time_end": "2020-12-31",
-  "update_frequency": "annual",
+  "update_frequency": "decennial",
   "source_code": "dosm",
-  "access_url": "https://open.dosm.gov.my",
+  "access_url": "https://www.dosm.gov.my/portal-main/release-content/key-findings-population-and-housing-census-of-malaysia-2020-administrative-district",
   "format": "csv",
   "licence": "gov-open",
   "sensitivity": "public",
@@ -5487,7 +5487,7 @@
   "unit": "%",
   "value_min": null,
   "value_max": null,
-  "ai_confidence": 0.55,
+  "ai_confidence": 0.85,
   "status": "draft",
   "geo": [
    "MYS"
@@ -5496,7 +5496,7 @@
  },
  {
   "title": "Non-citizen share",
-  "description": "Non-citizen share by district, from DOSM. Mapped on the portal under Ethnicity.",
+  "description": "Non-citizen share by district. Source: DOSM, Population and Housing Census of Malaysia 2020: Administrative District (2020). Next census round expected 2030.",
   "theme": "social",
   "keywords": [
    "non",
@@ -5510,9 +5510,9 @@
   "spatial_resolution": "district",
   "time_start": "2020-01-01",
   "time_end": "2020-12-31",
-  "update_frequency": "annual",
+  "update_frequency": "decennial",
   "source_code": "dosm",
-  "access_url": "https://open.dosm.gov.my",
+  "access_url": "https://www.dosm.gov.my/portal-main/release-content/key-findings-population-and-housing-census-of-malaysia-2020-administrative-district",
   "format": "csv",
   "licence": "gov-open",
   "sensitivity": "public",
@@ -5522,7 +5522,7 @@
   "unit": "%",
   "value_min": null,
   "value_max": null,
-  "ai_confidence": 0.55,
+  "ai_confidence": 0.85,
   "status": "draft",
   "geo": [
    "MYS"
@@ -5531,7 +5531,7 @@
  },
  {
   "title": "Life expectancy at birth",
-  "description": "Life expectancy at birth by district, from DOSM. Mapped on the portal under Vital Stats.",
+  "description": "Life expectancy at birth by district. Source: DOSM, Abridged Life Tables, Malaysia (2024). DOSM records the next expected release as 2026.",
   "theme": "social",
   "keywords": [
    "life",
@@ -5548,7 +5548,7 @@
   "time_end": "2024-12-31",
   "update_frequency": "annual",
   "source_code": "dosm",
-  "access_url": "https://open.dosm.gov.my",
+  "access_url": "https://www.dosm.gov.my/portal-main/release-content/abridged-life-tables-malaysia-2024",
   "format": "csv",
   "licence": "gov-open",
   "sensitivity": "public",
@@ -5558,7 +5558,7 @@
   "unit": "yrs",
   "value_min": null,
   "value_max": null,
-  "ai_confidence": 0.55,
+  "ai_confidence": 0.85,
   "status": "draft",
   "geo": [
    "MYS"
@@ -5567,7 +5567,7 @@
  },
  {
   "title": "Life expectancy gap, female minus male",
-  "description": "Life expectancy gap, female minus male by district, from DOSM. Mapped on the portal under Vital Stats.",
+  "description": "Life expectancy gap, female minus male by district. Source: DOSM, Abridged Life Tables, Malaysia (2024). DOSM records the next expected release as 2026.",
   "theme": "social",
   "keywords": [
    "life",
@@ -5584,7 +5584,7 @@
   "time_end": "2024-12-31",
   "update_frequency": "annual",
   "source_code": "dosm",
-  "access_url": "https://open.dosm.gov.my",
+  "access_url": "https://www.dosm.gov.my/portal-main/release-content/abridged-life-tables-malaysia-2024",
   "format": "csv",
   "licence": "gov-open",
   "sensitivity": "public",
@@ -5594,7 +5594,7 @@
   "unit": "yrs",
   "value_min": null,
   "value_max": null,
-  "ai_confidence": 0.55,
+  "ai_confidence": 0.85,
   "status": "draft",
   "geo": [
    "MYS"
@@ -5603,7 +5603,7 @@
  },
  {
   "title": "Crude birth rate",
-  "description": "Crude birth rate by district, from DOSM. Mapped on the portal under Vital Stats.",
+  "description": "Crude birth rate by district. Source: DOSM, Vital Statistics, Malaysia (2023). Annual live births and deaths by district and sex.",
   "theme": "social",
   "keywords": [
    "crude",
@@ -5616,11 +5616,11 @@
    "dosm"
   ],
   "spatial_resolution": "district",
-  "time_start": "2024-01-01",
-  "time_end": "2024-12-31",
+  "time_start": "2023-01-01",
+  "time_end": "2023-12-31",
   "update_frequency": "annual",
   "source_code": "dosm",
-  "access_url": "https://open.dosm.gov.my",
+  "access_url": "https://www.dosm.gov.my/portal-main/release-content/vital-statistics-malaysia-2025",
   "format": "csv",
   "licence": "gov-open",
   "sensitivity": "public",
@@ -5630,7 +5630,7 @@
   "unit": "per 1,000",
   "value_min": null,
   "value_max": null,
-  "ai_confidence": 0.55,
+  "ai_confidence": 0.85,
   "status": "draft",
   "geo": [
    "MYS"
@@ -5639,7 +5639,7 @@
  },
  {
   "title": "Crude death rate",
-  "description": "Crude death rate by district, from DOSM. Mapped on the portal under Vital Stats.",
+  "description": "Crude death rate by district. Source: DOSM, Vital Statistics, Malaysia (2023). Annual live births and deaths by district and sex.",
   "theme": "social",
   "keywords": [
    "crude",
@@ -5652,11 +5652,11 @@
    "dosm"
   ],
   "spatial_resolution": "district",
-  "time_start": "2024-01-01",
-  "time_end": "2024-12-31",
+  "time_start": "2023-01-01",
+  "time_end": "2023-12-31",
   "update_frequency": "annual",
   "source_code": "dosm",
-  "access_url": "https://open.dosm.gov.my",
+  "access_url": "https://www.dosm.gov.my/portal-main/release-content/vital-statistics-malaysia-2025",
   "format": "csv",
   "licence": "gov-open",
   "sensitivity": "public",
@@ -5666,7 +5666,7 @@
   "unit": "per 1,000",
   "value_min": null,
   "value_max": null,
-  "ai_confidence": 0.55,
+  "ai_confidence": 0.85,
   "status": "draft",
   "geo": [
    "MYS"
@@ -5675,7 +5675,7 @@
  },
  {
   "title": "Rate of natural increase",
-  "description": "Rate of natural increase by district, from DOSM. Mapped on the portal under Vital Stats.",
+  "description": "Rate of natural increase by district. Source: DOSM, Vital Statistics, Malaysia (2023). Annual live births and deaths by district and sex.",
   "theme": "social",
   "keywords": [
    "rate",
@@ -5688,11 +5688,11 @@
    "dosm"
   ],
   "spatial_resolution": "district",
-  "time_start": "2024-01-01",
-  "time_end": "2024-12-31",
+  "time_start": "2023-01-01",
+  "time_end": "2023-12-31",
   "update_frequency": "annual",
   "source_code": "dosm",
-  "access_url": "https://open.dosm.gov.my",
+  "access_url": "https://www.dosm.gov.my/portal-main/release-content/vital-statistics-malaysia-2025",
   "format": "csv",
   "licence": "gov-open",
   "sensitivity": "public",
@@ -5702,7 +5702,7 @@
   "unit": "per 1,000",
   "value_min": null,
   "value_max": null,
-  "ai_confidence": 0.55,
+  "ai_confidence": 0.85,
   "status": "draft",
   "geo": [
    "MYS"
@@ -5711,7 +5711,7 @@
  },
  {
   "title": "Mean household income",
-  "description": "Mean household income by district, from DOSM. Mapped on the portal under Income.",
+  "description": "Mean household income by district. Source: DOSM, Household Income and Expenditure Survey (HIES), by Administrative District (2022). Published per HIES round rather than annually.",
   "theme": "social",
   "keywords": [
    "mean",
@@ -5724,7 +5724,7 @@
   "spatial_resolution": "district",
   "time_start": "2022-01-01",
   "time_end": "2022-12-31",
-  "update_frequency": "annual",
+  "update_frequency": "per survey round",
   "source_code": "dosm",
   "access_url": "https://open.dosm.gov.my",
   "format": "csv",
@@ -5736,7 +5736,7 @@
   "unit": null,
   "value_min": null,
   "value_max": null,
-  "ai_confidence": 0.55,
+  "ai_confidence": 0.85,
   "status": "draft",
   "geo": [
    "MYS"
@@ -5745,7 +5745,7 @@
  },
  {
   "title": "Median household income",
-  "description": "Median household income by district, from DOSM. Mapped on the portal under Income.",
+  "description": "Median household income by district. Source: DOSM, Household Income and Expenditure Survey (HIES), by Administrative District (2022). Published per HIES round rather than annually.",
   "theme": "social",
   "keywords": [
    "median",
@@ -5758,7 +5758,7 @@
   "spatial_resolution": "district",
   "time_start": "2022-01-01",
   "time_end": "2022-12-31",
-  "update_frequency": "annual",
+  "update_frequency": "per survey round",
   "source_code": "dosm",
   "access_url": "https://open.dosm.gov.my",
   "format": "csv",
@@ -5770,7 +5770,7 @@
   "unit": null,
   "value_min": null,
   "value_max": null,
-  "ai_confidence": 0.55,
+  "ai_confidence": 0.85,
   "status": "draft",
   "geo": [
    "MYS"
@@ -5779,7 +5779,7 @@
  },
  {
   "title": "Income inequality (Gini)",
-  "description": "Income inequality (Gini) by district, from DOSM. Mapped on the portal under Income.",
+  "description": "Income inequality (Gini) by district. Source: DOSM, Household Income and Expenditure Survey (HIES), by Administrative District (2022). Published per HIES round rather than annually.",
   "theme": "social",
   "keywords": [
    "income",
@@ -5792,7 +5792,7 @@
   "spatial_resolution": "district",
   "time_start": "2022-01-01",
   "time_end": "2022-12-31",
-  "update_frequency": "annual",
+  "update_frequency": "per survey round",
   "source_code": "dosm",
   "access_url": "https://open.dosm.gov.my",
   "format": "csv",
@@ -5804,7 +5804,7 @@
   "unit": null,
   "value_min": null,
   "value_max": null,
-  "ai_confidence": 0.55,
+  "ai_confidence": 0.85,
   "status": "draft",
   "geo": [
    "MYS"
@@ -5813,7 +5813,7 @@
  },
  {
   "title": "Absolute poverty incidence",
-  "description": "Absolute poverty incidence by district, from DOSM. Mapped on the portal under Income.",
+  "description": "Absolute poverty incidence by district. Source: DOSM, Poverty by Administrative District (2022). Absolute and relative poverty incidence, from the same HIES round.",
   "theme": "social",
   "keywords": [
    "absolute",
@@ -5827,7 +5827,7 @@
   "spatial_resolution": "district",
   "time_start": "2022-01-01",
   "time_end": "2022-12-31",
-  "update_frequency": "annual",
+  "update_frequency": "per survey round",
   "source_code": "dosm",
   "access_url": "https://open.dosm.gov.my",
   "format": "csv",
@@ -5839,7 +5839,7 @@
   "unit": "%",
   "value_min": null,
   "value_max": null,
-  "ai_confidence": 0.55,
+  "ai_confidence": 0.85,
   "status": "draft",
   "geo": [
    "MYS"
@@ -5848,7 +5848,7 @@
  },
  {
   "title": "Relative poverty incidence",
-  "description": "Relative poverty incidence by district, from DOSM. Mapped on the portal under Income.",
+  "description": "Relative poverty incidence by district. Source: DOSM, Poverty by Administrative District (2022). Absolute and relative poverty incidence, from the same HIES round.",
   "theme": "social",
   "keywords": [
    "relative",
@@ -5862,7 +5862,7 @@
   "spatial_resolution": "district",
   "time_start": "2022-01-01",
   "time_end": "2022-12-31",
-  "update_frequency": "annual",
+  "update_frequency": "per survey round",
   "source_code": "dosm",
   "access_url": "https://open.dosm.gov.my",
   "format": "csv",
@@ -5874,7 +5874,7 @@
   "unit": "%",
   "value_min": null,
   "value_max": null,
-  "ai_confidence": 0.55,
+  "ai_confidence": 0.85,
   "status": "draft",
   "geo": [
    "MYS"

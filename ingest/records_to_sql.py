@@ -16,8 +16,10 @@ import glob
 import json
 import os
 
-# the dashboard's limit is 20,000 characters; leave room for the comment
-# header it appends to every query it runs
+# The dashboard's limit is 20,000 characters, but a paste can be cut well
+# short of that - one part was truncated at ~10,500 - and a cut that lands on a
+# row boundary still parses, so it reports success and silently drops the rest.
+# Smaller parts cost a few more pastes and make that much less likely.
 MAX_CHARS = 15000
 
 
@@ -63,13 +65,19 @@ def chunk(rows, overhead):
 
 
 def main():
+    _DEFAULT_MAX = MAX_CHARS
     ap = argparse.ArgumentParser()
     ap.add_argument("--records", default="data/portal_records.json")
     ap.add_argument("--outdir", default="db/load")
     ap.add_argument("--only", help="comma-separated portal_layer_ids: emit just these, "
                                    "for catching up a part whose paste was cut short")
     ap.add_argument("--prefix", default="part", help="output file prefix")
+    ap.add_argument("--max-chars", type=int, default=_DEFAULT_MAX,
+                    help=f"characters per part (default {_DEFAULT_MAX}; the editor's hard "
+                         "limit is 20,000, but pastes can be cut shorter)")
     args = ap.parse_args()
+
+    globals()["MAX_CHARS"] = args.max_chars
 
     recs = json.load(open(args.records, encoding="utf-8"))
     if args.only:
