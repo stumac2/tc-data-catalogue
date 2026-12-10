@@ -48,6 +48,13 @@ h1{font-family:'Roboto',sans-serif;font-size:23px;margin:4px 0 2px;color:var(--n
 .searchbar button{padding:0 22px;border:0;border-radius:var(--r);background:var(--accent);color:#fff;
   font-weight:600;font-size:15px;cursor:pointer}
 .searchbar button:hover{background:#000b7a}
+.searchbar button.secondary{background:#fff;color:var(--accent);border:1px solid var(--line);font-weight:600}
+.searchbar button.secondary:hover{background:var(--accent-soft)}
+@media (max-width:560px){
+  .searchbar{flex-wrap:wrap}
+  .searchbar input{flex:1 0 100%}
+  .searchbar button{flex:1}
+}
 .layout{display:grid;grid-template-columns:230px 1fr;gap:22px}
 @media(max-width:760px){.layout{grid-template-columns:1fr}.hdr-right{width:100%}}
 

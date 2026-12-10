@@ -34,6 +34,7 @@
   <div class="searchbar">
     <input id="q" placeholder="Search data… e.g. district data for 2020" autocomplete="off">
     <button onclick="runSearch()">Search</button>
+    <button class="secondary" onclick="browseAll()">Browse all data</button>
   </div>
   <div id="reqDone" class="banner" style="display:none;background:#e7f6f3;border-color:#c9ece6;color:#0b7d70">
     Request submitted — the Analytics team will follow up.</div>
@@ -105,15 +106,22 @@ async function runSearch(){
   if(!rows.length){
     cnt.textContent='';
     res.innerHTML=`<div class="empty">No dataset matches that yet.<br>
-      <button class="btn warn" onclick="openRequest('')">Request this data</button></div>`;
+      <button class="btn warn" onclick="openRequest('')">Request this data</button>
+      <button class="btn ghost" onclick="browseAll()">Browse all data</button></div>`;
     return;
   }
-  cnt.textContent=`${rows.length} dataset${rows.length>1?'s':''}`;
+  cnt.textContent=`${showingAll()?'All ':''}${rows.length} dataset${rows.length>1?'s':''}`;
   res.innerHTML=rows.map(card).join('');
 }
 document.getElementById('q').addEventListener('keydown',e=>{if(e.key==='Enter')runSearch();});
 ['f-year','f-theme','f-res','f-format','f-source','f-geo'].forEach(id=>
   document.getElementById(id).addEventListener('change',runSearch));
+function showingAll(){
+  return !document.getElementById('q').value.trim() &&
+    ['f-geo','f-year','f-theme','f-res','f-format','f-source']
+      .every(id=>!document.getElementById(id).value);
+}
+function browseAll(){ document.getElementById('q').value=''; clearFacets(); }
 function clearFacets(){['f-geo','f-year','f-theme','f-res','f-format','f-source'].forEach(id=>document.getElementById(id).value='');runSearch();}
 init();
 </script>
