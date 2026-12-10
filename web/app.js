@@ -18,7 +18,8 @@ async function loadDemo(){ if(!DEMO){ DEMO = await (await fetch('demo-data.json'
 // ── search ──────────────────────────────────────────────────────────────────
 async function search(p){
   if(LIVE) return sb('rpc/search_datasets', {q:p.q||null, p_geo:p.geo||null, p_year:p.year||null,
-    p_theme:p.theme||null, p_resolution:p.resolution||null, p_format:p.format||null, p_source:p.source||null});
+    p_theme:p.theme||null, p_resolution:p.resolution||null, p_format:p.format||null, p_source:p.source||null,
+    p_class:p.cls||null});
   const {records} = await loadDemo();
   const q = (p.q||'').toLowerCase().trim();
   return records.filter(r=>{
@@ -29,6 +30,7 @@ async function search(p){
     if(p.resolution && r.spatial_resolution!==p.resolution) return false;
     if(p.format && r.format!==p.format) return false;
     if(p.source && r.source_code!==p.source) return false;
+    if(p.cls && (r.catalogue_class||'portal')!==p.cls) return false;
     if(p.year){ const ys=r.time_start&&+r.time_start.slice(0,4), ye=r.time_end&&+r.time_end.slice(0,4);
       if(ys||ye){ if(p.year < (ys||p.year) || p.year > (ye||p.year)) return false; } }
     return true;
@@ -51,6 +53,10 @@ async function facetValues(){
     resolutions: uniq('spatial_resolution'),
     formats: uniq('format'),
     sources: uniq('source_code'),
+    // what kind of record it is: a layer the portal holds, or a published
+    // source Think City does not hold. Labels rather than codes, because
+    // "portal" and "external" mean nothing to someone searching for data.
+    classes: [['portal','In the Analytics Portal'],['external','Published source']],
     places: places||[],
   };
 }
@@ -69,6 +75,7 @@ function card(r){
     r.format && `<span class="chip">${r.format}</span>`,
     r.source_label && `<span class="chip">${r.source_label}</span>`,
     r.sensitivity && `<span class="chip ${restricted?'sens-restricted':''}">${r.sensitivity}</span>`,
+    (r.catalogue_class==='external') && `<span class="chip cls-ext">published source</span>`,
   ].filter(Boolean).join('');
   let actions = '';
   if(gap || restricted){

@@ -2959,7 +2959,7 @@
  {
   "title": "Crop diversity",
   "description": "A district growing one crop loses everything to one bad season. Diversified agriculture absorbs a climate shock; monoculture transmits it. Source: DOSM, Crops: planted area by district and species, via data.gov.my; inverse Herfindahl across species (2017). Published at District (152 of 160). Scored 0-1 on the portal for the Climate domain of the resilience index. Populated for 152 of 160 districts.",
-  "theme": "heritage",
+  "theme": "climate",
   "keywords": [
    "crop",
    "diversity",
@@ -3310,7 +3310,7 @@
  {
   "title": "Rainfall variability",
   "description": "Year-to-year swings strain water supply and agriculture. Source: Malaysian Meteorological Department station records via data.gov.my; coefficient of variation of annual rainfall (2013–22). Published at Nearest 3 stations, distance-weighted. Scored 0-1 on the portal for the Climate domain of the resilience index.",
-  "theme": "heritage",
+  "theme": "climate",
   "keywords": [
    "rainfall",
    "variability",

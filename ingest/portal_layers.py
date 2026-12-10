@@ -26,7 +26,7 @@ PORTAL_URL = "https://stumac2.github.io/Analytics-Portal/"
 
 # theme = first COP whose keyword matches (col + label + desc), else climate
 THEME_RULES = [
-    ("heritage",    ["heritage", "museum", "culture", "arts"]),
+    ("heritage",    ["heritage", "museum", r"re:\bcultur", r"re:\barts\b"]),
     ("social",      ["poverty", "worldpop", "population", "pop_change", "cfc", "child",
                      "walkab", "healthcare", "isolation", "informal", "rural", "demograph",
                      "life expect"]),
@@ -170,10 +170,22 @@ DEMO_VINTAGE = {
 
 
 def first_match(text, rules, default):
+    """First rule with a matching keyword. A keyword beginning "re:" is a
+    regular expression; the rest are bare substrings.
+
+    Substrings are deliberate - "walkab" has to catch "walkability", "temp"
+    has to catch "temperature" - but a few short words sit inside unrelated
+    ones. "culture" is inside "agriculture", which filed two climate
+    indicators under heritage. Those keywords are written as regexes.
+    """
     text = text.lower()
     for code, kws in rules:
-        if any(k in text for k in kws):
-            return code
+        for k in kws:
+            if k.startswith("re:"):
+                if re.search(k[3:], text):
+                    return code
+            elif k in text:
+                return code
     return default
 
 

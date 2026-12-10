@@ -29,7 +29,8 @@
    "status": "approved",
    "geo": [
     "MYS"
-   ]
+   ],
+   "catalogue_class": "portal"
   },
   {
    "title": "Malaysia district boundaries",
@@ -60,7 +61,8 @@
    "status": "approved",
    "geo": [
     "MYS"
-   ]
+   ],
+   "catalogue_class": "portal"
   },
   {
    "title": "Malaysia mukim boundaries",
@@ -91,7 +93,8 @@
    "status": "approved",
    "geo": [
     "MYS"
-   ]
+   ],
+   "catalogue_class": "portal"
   },
   {
    "title": "Kampung Resilience Index (MKRPI) — state scores",
@@ -124,7 +127,8 @@
    "status": "approved",
    "geo": [
     "MYS"
-   ]
+   ],
+   "catalogue_class": "portal"
   },
   {
    "title": "Kampung Resilience Index (MKRPI) — district scores",
@@ -157,7 +161,8 @@
    "status": "approved",
    "geo": [
     "MYS"
-   ]
+   ],
+   "catalogue_class": "portal"
   },
   {
    "title": "Kampung Resilience Index (MKRPI) — mukim scores",
@@ -190,7 +195,8 @@
    "status": "approved",
    "geo": [
     "MYS"
-   ]
+   ],
+   "catalogue_class": "portal"
   },
   {
    "title": "Land surface temperature",
@@ -223,7 +229,8 @@
    "status": "approved",
    "geo": [
     "MYS"
-   ]
+   ],
+   "catalogue_class": "portal"
   },
   {
    "title": "NDVI (vegetation)",
@@ -255,7 +262,8 @@
    "status": "approved",
    "geo": [
     "MYS"
-   ]
+   ],
+   "catalogue_class": "portal"
   },
   {
    "title": "Tree cover",
@@ -287,7 +295,8 @@
    "status": "approved",
    "geo": [
     "MYS"
-   ]
+   ],
+   "catalogue_class": "portal"
   },
   {
    "title": "Nightlights",
@@ -318,7 +327,8 @@
    "status": "approved",
    "geo": [
     "MYS"
-   ]
+   ],
+   "catalogue_class": "portal"
   },
   {
    "title": "Air quality (NO₂)",
@@ -350,7 +360,8 @@
    "status": "approved",
    "geo": [
     "MYS"
-   ]
+   ],
+   "catalogue_class": "portal"
   },
   {
    "title": "Surface water",
@@ -382,7 +393,8 @@
    "status": "approved",
    "geo": [
     "MYS"
-   ]
+   ],
+   "catalogue_class": "portal"
   },
   {
    "title": "Elevation",
@@ -413,7 +425,8 @@
    "status": "approved",
    "geo": [
     "MYS"
-   ]
+   ],
+   "catalogue_class": "portal"
   },
   {
    "title": "Slope",
@@ -444,7 +457,8 @@
    "status": "approved",
    "geo": [
     "MYS"
-   ]
+   ],
+   "catalogue_class": "portal"
   },
   {
    "title": "Land Surface Temperature",
@@ -476,7 +490,8 @@
    "status": "approved",
    "geo": [
     "MYS"
-   ]
+   ],
+   "catalogue_class": "portal"
   },
   {
    "title": "Urban Heat Island anomaly",
@@ -510,7 +525,8 @@
    "status": "approved",
    "geo": [
     "MYS"
-   ]
+   ],
+   "catalogue_class": "portal"
   },
   {
    "title": "Mean annual temperature",
@@ -542,7 +558,8 @@
    "status": "approved",
    "geo": [
     "MYS"
-   ]
+   ],
+   "catalogue_class": "portal"
   },
   {
    "title": "Hottest monthly mean temp",
@@ -576,7 +593,8 @@
    "status": "approved",
    "geo": [
     "MYS"
-   ]
+   ],
+   "catalogue_class": "portal"
   },
   {
    "title": "Nightlight radiance 2014",
@@ -610,7 +628,8 @@
    "status": "approved",
    "geo": [
     "MYS"
-   ]
+   ],
+   "catalogue_class": "portal"
   },
   {
    "title": "Nightlight radiance 2023",
@@ -644,7 +663,8 @@
    "status": "approved",
    "geo": [
     "MYS"
-   ]
+   ],
+   "catalogue_class": "portal"
   },
   {
    "title": "Nightlight growth 2014-23",
@@ -678,7 +698,8 @@
    "status": "approved",
    "geo": [
     "MYS"
-   ]
+   ],
+   "catalogue_class": "portal"
   },
   {
    "title": "Nightlight poverty proxy",
@@ -712,7 +733,8 @@
    "status": "approved",
    "geo": [
     "MYS"
-   ]
+   ],
+   "catalogue_class": "portal"
   },
   {
    "title": "Flood susceptibility",
@@ -745,7 +767,8 @@
    "status": "approved",
    "geo": [
     "MYS"
-   ]
+   ],
+   "catalogue_class": "portal"
   },
   {
    "title": "Flood events (satellite)",
@@ -779,7 +802,8 @@
    "status": "approved",
    "geo": [
     "MYS"
-   ]
+   ],
+   "catalogue_class": "portal"
   },
   {
    "title": "Mean flood duration",
@@ -813,7 +837,8 @@
    "status": "approved",
    "geo": [
     "MYS"
-   ]
+   ],
+   "catalogue_class": "portal"
   },
   {
    "title": "Landslide susceptibility",
@@ -846,7 +871,8 @@
    "status": "approved",
    "geo": [
     "MYS"
-   ]
+   ],
+   "catalogue_class": "portal"
   },
   {
    "title": "Fire events 2020-23",
@@ -880,7 +906,8 @@
    "status": "approved",
    "geo": [
     "MYS"
-   ]
+   ],
+   "catalogue_class": "portal"
   },
   {
    "title": "NO₂ concentration 2023",
@@ -913,7 +940,8 @@
    "status": "approved",
    "geo": [
     "MYS"
-   ]
+   ],
+   "catalogue_class": "portal"
   },
   {
    "title": "Vegetation index (NDVI)",
@@ -947,7 +975,8 @@
    "status": "approved",
    "geo": [
     "MYS"
-   ]
+   ],
+   "catalogue_class": "portal"
   },
   {
    "title": "Tree cover %",
@@ -980,7 +1009,8 @@
    "status": "approved",
    "geo": [
     "MYS"
-   ]
+   ],
+   "catalogue_class": "portal"
   },
   {
    "title": "Tree cover 2000 baseline",
@@ -1015,7 +1045,8 @@
    "status": "approved",
    "geo": [
     "MYS"
-   ]
+   ],
+   "catalogue_class": "portal"
   },
   {
    "title": "ESA WorldCover class",
@@ -1050,7 +1081,8 @@
    "status": "approved",
    "geo": [
     "MYS"
-   ]
+   ],
+   "catalogue_class": "portal"
   },
   {
    "title": "Blue-green space ratio",
@@ -1085,7 +1117,8 @@
    "status": "approved",
    "geo": [
     "MYS"
-   ]
+   ],
+   "catalogue_class": "portal"
   },
   {
    "title": "Built-up surface (GHSL)",
@@ -1120,7 +1153,8 @@
    "status": "approved",
    "geo": [
     "MYS"
-   ]
+   ],
+   "catalogue_class": "portal"
   },
   {
    "title": "Settlement type (SMOD)",
@@ -1155,7 +1189,8 @@
    "status": "approved",
    "geo": [
     "MYS"
-   ]
+   ],
+   "catalogue_class": "portal"
   },
   {
    "title": "Human Modification Index",
@@ -1190,7 +1225,8 @@
    "status": "approved",
    "geo": [
     "MYS"
-   ]
+   ],
+   "catalogue_class": "portal"
   },
   {
    "title": "Travel time to city",
@@ -1224,7 +1260,8 @@
    "status": "approved",
    "geo": [
     "MYS"
-   ]
+   ],
+   "catalogue_class": "portal"
   },
   {
    "title": "Travel time to healthcare",
@@ -1258,7 +1295,8 @@
    "status": "approved",
    "geo": [
     "MYS"
-   ]
+   ],
+   "catalogue_class": "portal"
   },
   {
    "title": "Elevation",
@@ -1290,7 +1328,8 @@
    "status": "approved",
    "geo": [
     "MYS"
-   ]
+   ],
+   "catalogue_class": "portal"
   },
   {
    "title": "Terrain slope",
@@ -1322,7 +1361,8 @@
    "status": "approved",
    "geo": [
     "MYS"
-   ]
+   ],
+   "catalogue_class": "portal"
   },
   {
    "title": "Surface water occurrence",
@@ -1355,7 +1395,8 @@
    "status": "approved",
    "geo": [
     "MYS"
-   ]
+   ],
+   "catalogue_class": "portal"
   },
   {
    "title": "Surface water seasonality",
@@ -1388,7 +1429,8 @@
    "status": "approved",
    "geo": [
     "MYS"
-   ]
+   ],
+   "catalogue_class": "portal"
   },
   {
    "title": "Low-elevation zone (<10m)",
@@ -1423,7 +1465,8 @@
    "status": "approved",
    "geo": [
     "MYS"
-   ]
+   ],
+   "catalogue_class": "portal"
   },
   {
    "title": "Annual precipitation",
@@ -1456,7 +1499,8 @@
    "status": "approved",
    "geo": [
     "MYS"
-   ]
+   ],
+   "catalogue_class": "portal"
   },
   {
    "title": "Precipitation variability",
@@ -1489,7 +1533,8 @@
    "status": "approved",
    "geo": [
     "MYS"
-   ]
+   ],
+   "catalogue_class": "portal"
   },
   {
    "title": "Wettest month rainfall",
@@ -1523,7 +1568,8 @@
    "status": "approved",
    "geo": [
     "MYS"
-   ]
+   ],
+   "catalogue_class": "portal"
   },
   {
    "title": "WorldPop 2020 estimate",
@@ -1557,7 +1603,8 @@
    "status": "approved",
    "geo": [
     "MYS"
-   ]
+   ],
+   "catalogue_class": "portal"
   },
   {
    "title": "Population change 2000-20",
@@ -1590,7 +1637,8 @@
    "status": "approved",
    "geo": [
     "MYS"
-   ]
+   ],
+   "catalogue_class": "portal"
   },
   {
    "title": "Service desert (compound)",
@@ -1624,7 +1672,8 @@
    "status": "approved",
    "geo": [
     "MYS"
-   ]
+   ],
+   "catalogue_class": "portal"
   },
   {
    "title": "Rural isolation index",
@@ -1658,7 +1707,8 @@
    "status": "approved",
    "geo": [
     "MYS"
-   ]
+   ],
+   "catalogue_class": "portal"
   },
   {
    "title": "Walkability score",
@@ -1689,7 +1739,8 @@
    "status": "approved",
    "geo": [
     "MYS"
-   ]
+   ],
+   "catalogue_class": "portal"
   },
   {
    "title": "Child-Friendly City index",
@@ -1722,7 +1773,8 @@
    "status": "approved",
    "geo": [
     "MYS"
-   ]
+   ],
+   "catalogue_class": "portal"
   },
   {
    "title": "Intervention priority",
@@ -1753,7 +1805,8 @@
    "status": "approved",
    "geo": [
     "MYS"
-   ]
+   ],
+   "catalogue_class": "portal"
   },
   {
    "title": "Informal economy proxy",
@@ -1786,7 +1839,8 @@
    "status": "approved",
    "geo": [
     "MYS"
-   ]
+   ],
+   "catalogue_class": "portal"
   },
   {
    "title": "Climate Vulnerability Index",
@@ -1818,7 +1872,8 @@
    "status": "approved",
    "geo": [
     "MYS"
-   ]
+   ],
+   "catalogue_class": "portal"
   },
   {
    "title": "CVI: Exposure",
@@ -1849,7 +1904,8 @@
    "status": "approved",
    "geo": [
     "MYS"
-   ]
+   ],
+   "catalogue_class": "portal"
   },
   {
    "title": "CVI: Sensitivity",
@@ -1880,7 +1936,8 @@
    "status": "approved",
    "geo": [
     "MYS"
-   ]
+   ],
+   "catalogue_class": "portal"
   },
   {
    "title": "CVI: Adaptive Capacity",
@@ -1912,7 +1969,8 @@
    "status": "approved",
    "geo": [
     "MYS"
-   ]
+   ],
+   "catalogue_class": "portal"
   },
   {
    "title": "Life expectancy at birth",
@@ -1946,7 +2004,8 @@
    "status": "approved",
    "geo": [
     "MYS"
-   ]
+   ],
+   "catalogue_class": "portal"
   },
   {
    "title": "Family interaction",
@@ -1979,7 +2038,8 @@
    "status": "approved",
    "geo": [
     "MYS"
-   ]
+   ],
+   "catalogue_class": "portal"
   },
   {
    "title": "Neighbour interaction",
@@ -2012,7 +2072,8 @@
    "status": "approved",
    "geo": [
     "MYS"
-   ]
+   ],
+   "catalogue_class": "portal"
   },
   {
    "title": "Household savings",
@@ -2045,7 +2106,8 @@
    "status": "approved",
    "geo": [
     "MYS"
-   ]
+   ],
+   "catalogue_class": "portal"
   },
   {
    "title": "Suicide rate",
@@ -2078,7 +2140,8 @@
    "status": "approved",
    "geo": [
     "MYS"
-   ]
+   ],
+   "catalogue_class": "portal"
   },
   {
    "title": "Relative poverty incidence",
@@ -2112,7 +2175,8 @@
    "status": "approved",
    "geo": [
     "MYS"
-   ]
+   ],
+   "catalogue_class": "portal"
   },
   {
    "title": "Gini coefficient",
@@ -2145,7 +2209,8 @@
    "status": "approved",
    "geo": [
     "MYS"
-   ]
+   ],
+   "catalogue_class": "portal"
   },
   {
    "title": "Population over 65",
@@ -2178,7 +2243,8 @@
    "status": "approved",
    "geo": [
     "MYS"
-   ]
+   ],
+   "catalogue_class": "portal"
   },
   {
    "title": "Population under 5",
@@ -2211,7 +2277,8 @@
    "status": "approved",
    "geo": [
     "MYS"
-   ]
+   ],
+   "catalogue_class": "portal"
   },
   {
    "title": "Infant mortality rate",
@@ -2245,7 +2312,8 @@
    "status": "approved",
    "geo": [
     "MYS"
-   ]
+   ],
+   "catalogue_class": "portal"
   },
   {
    "title": "Sector concentration (HHI)",
@@ -2279,7 +2347,8 @@
    "status": "approved",
    "geo": [
     "MYS"
-   ]
+   ],
+   "catalogue_class": "portal"
   },
   {
    "title": "Education completion",
@@ -2312,7 +2381,8 @@
    "status": "approved",
    "geo": [
     "MYS"
-   ]
+   ],
+   "catalogue_class": "portal"
   },
   {
    "title": "Labour force participation",
@@ -2346,7 +2416,8 @@
    "status": "approved",
    "geo": [
     "MYS"
-   ]
+   ],
+   "catalogue_class": "portal"
   },
   {
    "title": "Purchasing power",
@@ -2379,7 +2450,8 @@
    "status": "approved",
    "geo": [
     "MYS"
-   ]
+   ],
+   "catalogue_class": "portal"
   },
   {
    "title": "Household savings",
@@ -2412,7 +2484,8 @@
    "status": "approved",
    "geo": [
     "MYS"
-   ]
+   ],
+   "catalogue_class": "portal"
   },
   {
    "title": "Approved investments",
@@ -2445,7 +2518,8 @@
    "status": "approved",
    "geo": [
     "MYS"
-   ]
+   ],
+   "catalogue_class": "portal"
   },
   {
    "title": "Household income growth 2022-24",
@@ -2480,7 +2554,8 @@
    "status": "approved",
    "geo": [
     "MYS"
-   ]
+   ],
+   "catalogue_class": "portal"
   },
   {
    "title": "Unemployment rate",
@@ -2513,7 +2588,8 @@
    "status": "approved",
    "geo": [
     "MYS"
-   ]
+   ],
+   "catalogue_class": "portal"
   },
   {
    "title": "Absolute poverty rate",
@@ -2547,7 +2623,8 @@
    "status": "approved",
    "geo": [
     "MYS"
-   ]
+   ],
+   "catalogue_class": "portal"
   },
   {
    "title": "Income-to-expenditure ratio",
@@ -2581,7 +2658,8 @@
    "status": "approved",
    "geo": [
     "MYS"
-   ]
+   ],
+   "catalogue_class": "portal"
   },
   {
    "title": "Energy resilience (SAIDI/SAIFI/CAIDI)",
@@ -2616,7 +2694,8 @@
    "status": "approved",
    "geo": [
     "MYS"
-   ]
+   ],
+   "catalogue_class": "portal"
   },
   {
    "title": "Treated piped water",
@@ -2650,7 +2729,8 @@
    "status": "approved",
    "geo": [
     "MYS"
-   ]
+   ],
+   "catalogue_class": "portal"
   },
   {
    "title": "Electricity access",
@@ -2683,7 +2763,8 @@
    "status": "approved",
    "geo": [
     "MYS"
-   ]
+   ],
+   "catalogue_class": "portal"
   },
   {
    "title": "Waste collection to home",
@@ -2717,7 +2798,8 @@
    "status": "approved",
    "geo": [
     "MYS"
-   ]
+   ],
+   "catalogue_class": "portal"
   },
   {
    "title": "Road deaths per capita",
@@ -2752,7 +2834,8 @@
    "status": "approved",
    "geo": [
     "MYS"
-   ]
+   ],
+   "catalogue_class": "portal"
   },
   {
    "title": "Non-revenue water",
@@ -2786,7 +2869,8 @@
    "status": "approved",
    "geo": [
     "MYS"
-   ]
+   ],
+   "catalogue_class": "portal"
   },
   {
    "title": "Over 10km from a clinic",
@@ -2821,7 +2905,8 @@
    "status": "approved",
    "geo": [
     "MYS"
-   ]
+   ],
+   "catalogue_class": "portal"
   },
   {
    "title": "Over 10km from a secondary school",
@@ -2856,12 +2941,13 @@
    "status": "approved",
    "geo": [
     "MYS"
-   ]
+   ],
+   "catalogue_class": "portal"
   },
   {
    "title": "Crop diversity",
    "description": "A district growing one crop loses everything to one bad season. Diversified agriculture absorbs a climate shock; monoculture transmits it. Source: DOSM, Crops: planted area by district and species, via data.gov.my; inverse Herfindahl across species (2017). Published at District (152 of 160). Scored 0-1 on the portal for the Climate domain of the resilience index. Populated for 152 of 160 districts.",
-   "theme": "heritage",
+   "theme": "climate",
    "keywords": [
     "crop",
     "diversity",
@@ -2889,7 +2975,8 @@
    "status": "approved",
    "geo": [
     "MYS"
-   ]
+   ],
+   "catalogue_class": "portal"
   },
   {
    "title": "Gazetted forest reserve",
@@ -2923,7 +3010,8 @@
    "status": "approved",
    "geo": [
     "MYS"
-   ]
+   ],
+   "catalogue_class": "portal"
   },
   {
    "title": "Treated water reserve margin",
@@ -2958,7 +3046,8 @@
    "status": "approved",
    "geo": [
     "MYS"
-   ]
+   ],
+   "catalogue_class": "portal"
   },
   {
    "title": "Tree cover for its density",
@@ -2993,7 +3082,8 @@
    "status": "approved",
    "geo": [
     "MYS"
-   ]
+   ],
+   "catalogue_class": "portal"
   },
   {
    "title": "Canopy replacement ratio",
@@ -3027,7 +3117,8 @@
    "status": "approved",
    "geo": [
     "MYS"
-   ]
+   ],
+   "catalogue_class": "portal"
   },
   {
    "title": "Coastal exposure (area within 5km of coast)",
@@ -3062,7 +3153,8 @@
    "status": "approved",
    "geo": [
     "MYS"
-   ]
+   ],
+   "catalogue_class": "portal"
   },
   {
    "title": "Shoreline intensity",
@@ -3095,7 +3187,8 @@
    "status": "approved",
    "geo": [
     "MYS"
-   ]
+   ],
+   "catalogue_class": "portal"
   },
   {
    "title": "Mean annual temperature",
@@ -3129,7 +3222,8 @@
    "status": "approved",
    "geo": [
     "MYS"
-   ]
+   ],
+   "catalogue_class": "portal"
   },
   {
    "title": "Hottest monthly mean",
@@ -3163,7 +3257,8 @@
    "status": "approved",
    "geo": [
     "MYS"
-   ]
+   ],
+   "catalogue_class": "portal"
   },
   {
    "title": "Wettest month rainfall",
@@ -3197,12 +3292,13 @@
    "status": "approved",
    "geo": [
     "MYS"
-   ]
+   ],
+   "catalogue_class": "portal"
   },
   {
    "title": "Rainfall variability",
    "description": "Year-to-year swings strain water supply and agriculture. Source: Malaysian Meteorological Department station records via data.gov.my; coefficient of variation of annual rainfall (2013–22). Published at Nearest 3 stations, distance-weighted. Scored 0-1 on the portal for the Climate domain of the resilience index.",
-   "theme": "heritage",
+   "theme": "climate",
    "keywords": [
     "rainfall",
     "variability",
@@ -3230,7 +3326,8 @@
    "status": "approved",
    "geo": [
     "MYS"
-   ]
+   ],
+   "catalogue_class": "portal"
   },
   {
    "title": "Warming trend 2013-22",
@@ -3264,7 +3361,8 @@
    "status": "approved",
    "geo": [
     "MYS"
-   ]
+   ],
+   "catalogue_class": "portal"
   },
   {
    "title": "Annual precipitation (district aggregate)",
@@ -3298,7 +3396,8 @@
    "status": "approved",
    "geo": [
     "MYS"
-   ]
+   ],
+   "catalogue_class": "portal"
   },
   {
    "title": "Fire/burn count 2020-23 (district aggregate)",
@@ -3333,7 +3432,8 @@
    "status": "approved",
    "geo": [
     "MYS"
-   ]
+   ],
+   "catalogue_class": "portal"
   },
   {
    "title": "Fire/burn per hex (district aggregate)",
@@ -3368,7 +3468,8 @@
    "status": "approved",
    "geo": [
     "MYS"
-   ]
+   ],
+   "catalogue_class": "portal"
   },
   {
    "title": "Dry season precipitation",
@@ -3402,7 +3503,8 @@
    "status": "approved",
    "geo": [
     "MYS"
-   ]
+   ],
+   "catalogue_class": "portal"
   },
   {
    "title": "Mean flood duration (district aggregate)",
@@ -3437,7 +3539,8 @@
    "status": "approved",
    "geo": [
     "MYS"
-   ]
+   ],
+   "catalogue_class": "portal"
   },
   {
    "title": "Flood event count (GFD) (district aggregate)",
@@ -3472,7 +3575,8 @@
    "status": "approved",
    "geo": [
     "MYS"
-   ]
+   ],
+   "catalogue_class": "portal"
   },
   {
    "title": "Flood events per hex (district aggregate)",
@@ -3507,7 +3611,8 @@
    "status": "approved",
    "geo": [
     "MYS"
-   ]
+   ],
+   "catalogue_class": "portal"
   },
   {
    "title": "Flood susceptibility index (district aggregate)",
@@ -3542,7 +3647,8 @@
    "status": "approved",
    "geo": [
     "MYS"
-   ]
+   ],
+   "catalogue_class": "portal"
   },
   {
    "title": "Landslide susceptibility index (district aggregate)",
@@ -3577,7 +3683,8 @@
    "status": "approved",
    "geo": [
     "MYS"
-   ]
+   ],
+   "catalogue_class": "portal"
   },
   {
    "title": "Land surface temperature (district aggregate)",
@@ -3612,7 +3719,8 @@
    "status": "approved",
    "geo": [
     "MYS"
-   ]
+   ],
+   "catalogue_class": "portal"
   },
   {
    "title": "Hottest month mean (ERA5) (district aggregate)",
@@ -3647,7 +3755,8 @@
    "status": "approved",
    "geo": [
     "MYS"
-   ]
+   ],
+   "catalogue_class": "portal"
   },
   {
    "title": "Mean annual precipitation (ERA5) (district aggregate)",
@@ -3682,7 +3791,8 @@
    "status": "approved",
    "geo": [
     "MYS"
-   ]
+   ],
+   "catalogue_class": "portal"
   },
   {
    "title": "Mean temperature (ERA5) (district aggregate)",
@@ -3717,7 +3827,8 @@
    "status": "approved",
    "geo": [
     "MYS"
-   ]
+   ],
+   "catalogue_class": "portal"
   },
   {
    "title": "Precipitation std deviation (district aggregate)",
@@ -3752,7 +3863,8 @@
    "status": "approved",
    "geo": [
     "MYS"
-   ]
+   ],
+   "catalogue_class": "portal"
   },
   {
    "title": "Urban heat island anomaly (district aggregate)",
@@ -3787,7 +3899,8 @@
    "status": "approved",
    "geo": [
     "MYS"
-   ]
+   ],
+   "catalogue_class": "portal"
   },
   {
    "title": "Wettest month rainfall (district aggregate)",
@@ -3822,7 +3935,8 @@
    "status": "approved",
    "geo": [
     "MYS"
-   ]
+   ],
+   "catalogue_class": "portal"
   },
   {
    "title": "NO₂ tropospheric column 2023 (district aggregate)",
@@ -3857,7 +3971,8 @@
    "status": "approved",
    "geo": [
     "MYS"
-   ]
+   ],
+   "catalogue_class": "portal"
   },
   {
    "title": "Human modification index (gHM) (district aggregate)",
@@ -3892,7 +4007,8 @@
    "status": "approved",
    "geo": [
     "MYS"
-   ]
+   ],
+   "catalogue_class": "portal"
   },
   {
    "title": "Nightlight radiance 2014 (district aggregate)",
@@ -3927,7 +4043,8 @@
    "status": "approved",
    "geo": [
     "MYS"
-   ]
+   ],
+   "catalogue_class": "portal"
   },
   {
    "title": "Nightlight radiance 2023 (district aggregate)",
@@ -3962,7 +4079,8 @@
    "status": "approved",
    "geo": [
     "MYS"
-   ]
+   ],
+   "catalogue_class": "portal"
   },
   {
    "title": "Nightlight growth 2014-23 (district aggregate)",
@@ -3997,7 +4115,8 @@
    "status": "approved",
    "geo": [
     "MYS"
-   ]
+   ],
+   "catalogue_class": "portal"
   },
   {
    "title": "Nightlight poverty proxy (district aggregate)",
@@ -4032,7 +4151,8 @@
    "status": "approved",
    "geo": [
     "MYS"
-   ]
+   ],
+   "catalogue_class": "portal"
   },
   {
    "title": "Blue-green infrastructure ratio (district aggregate)",
@@ -4067,7 +4187,8 @@
    "status": "approved",
    "geo": [
     "MYS"
-   ]
+   ],
+   "catalogue_class": "portal"
   },
   {
    "title": "Total building footprint",
@@ -4101,7 +4222,8 @@
    "status": "approved",
    "geo": [
     "MYS"
-   ]
+   ],
+   "catalogue_class": "portal"
   },
   {
    "title": "Building count (Google OBF)",
@@ -4136,7 +4258,8 @@
    "status": "approved",
    "geo": [
     "MYS"
-   ]
+   ],
+   "catalogue_class": "portal"
   },
   {
    "title": "Buildings per hex",
@@ -4170,7 +4293,8 @@
    "status": "approved",
    "geo": [
     "MYS"
-   ]
+   ],
+   "catalogue_class": "portal"
   },
   {
    "title": "Built surface area (GHSL) (district aggregate)",
@@ -4205,7 +4329,8 @@
    "status": "approved",
    "geo": [
     "MYS"
-   ]
+   ],
+   "catalogue_class": "portal"
   },
   {
    "title": "Non-residential built surface (district aggregate)",
@@ -4240,7 +4365,8 @@
    "status": "approved",
    "geo": [
     "MYS"
-   ]
+   ],
+   "catalogue_class": "portal"
   },
   {
    "title": "Mean elevation (SRTM) (district aggregate)",
@@ -4275,7 +4401,8 @@
    "status": "approved",
    "geo": [
     "MYS"
-   ]
+   ],
+   "catalogue_class": "portal"
   },
   {
    "title": "Max water extent (JRC)",
@@ -4310,7 +4437,8 @@
    "status": "approved",
    "geo": [
     "MYS"
-   ]
+   ],
+   "catalogue_class": "portal"
   },
   {
    "title": "Surface water occurrence (JRC) (district aggregate)",
@@ -4345,7 +4473,8 @@
    "status": "approved",
    "geo": [
     "MYS"
-   ]
+   ],
+   "catalogue_class": "portal"
   },
   {
    "title": "Surface water recurrence",
@@ -4379,7 +4508,8 @@
    "status": "approved",
    "geo": [
     "MYS"
-   ]
+   ],
+   "catalogue_class": "portal"
   },
   {
    "title": "Surface water seasonality (district aggregate)",
@@ -4414,7 +4544,8 @@
    "status": "approved",
    "geo": [
     "MYS"
-   ]
+   ],
+   "catalogue_class": "portal"
   },
   {
    "title": "Area below 10m elevation (district aggregate)",
@@ -4449,7 +4580,8 @@
    "status": "approved",
    "geo": [
     "MYS"
-   ]
+   ],
+   "catalogue_class": "portal"
   },
   {
    "title": "Area below 5m elevation",
@@ -4483,7 +4615,8 @@
    "status": "approved",
    "geo": [
     "MYS"
-   ]
+   ],
+   "catalogue_class": "portal"
   },
   {
    "title": "Mean slope (district aggregate)",
@@ -4517,7 +4650,8 @@
    "status": "approved",
    "geo": [
     "MYS"
-   ]
+   ],
+   "catalogue_class": "portal"
   },
   {
    "title": "Travel time to nearest city (district aggregate)",
@@ -4552,7 +4686,8 @@
    "status": "approved",
    "geo": [
     "MYS"
-   ]
+   ],
+   "catalogue_class": "portal"
   },
   {
    "title": "Travel time to healthcare (district aggregate)",
@@ -4587,7 +4722,8 @@
    "status": "approved",
    "geo": [
     "MYS"
-   ]
+   ],
+   "catalogue_class": "portal"
   },
   {
    "title": "Vegetation index (NDVI) (district aggregate)",
@@ -4622,7 +4758,8 @@
    "status": "approved",
    "geo": [
     "MYS"
-   ]
+   ],
+   "catalogue_class": "portal"
   },
   {
    "title": "Current tree cover % (district aggregate)",
@@ -4657,7 +4794,8 @@
    "status": "approved",
    "geo": [
     "MYS"
-   ]
+   ],
+   "catalogue_class": "portal"
   },
   {
    "title": "Tree gain fraction",
@@ -4691,7 +4829,8 @@
    "status": "approved",
    "geo": [
     "MYS"
-   ]
+   ],
+   "catalogue_class": "portal"
   },
   {
    "title": "Mean tree loss year",
@@ -4726,7 +4865,8 @@
    "status": "approved",
    "geo": [
     "MYS"
-   ]
+   ],
+   "catalogue_class": "portal"
   },
   {
    "title": "Tree cover 2000 (Hansen) (district aggregate)",
@@ -4761,7 +4901,8 @@
    "status": "approved",
    "geo": [
     "MYS"
-   ]
+   ],
+   "catalogue_class": "portal"
   },
   {
    "title": "Total population",
@@ -4793,7 +4934,8 @@
    "status": "approved",
    "geo": [
     "MYS"
-   ]
+   ],
+   "catalogue_class": "portal"
   },
   {
    "title": "Population density",
@@ -4825,7 +4967,8 @@
    "status": "approved",
    "geo": [
     "MYS"
-   ]
+   ],
+   "catalogue_class": "portal"
   },
   {
    "title": "Sex ratio (males per 100 females)",
@@ -4860,7 +5003,8 @@
    "status": "approved",
    "geo": [
     "MYS"
-   ]
+   ],
+   "catalogue_class": "portal"
   },
   {
    "title": "Youth population share",
@@ -4893,7 +5037,8 @@
    "status": "approved",
    "geo": [
     "MYS"
-   ]
+   ],
+   "catalogue_class": "portal"
   },
   {
    "title": "Working-age (15-64) share",
@@ -4927,7 +5072,8 @@
    "status": "approved",
    "geo": [
     "MYS"
-   ]
+   ],
+   "catalogue_class": "portal"
   },
   {
    "title": "Elderly population share",
@@ -4960,7 +5106,8 @@
    "status": "approved",
    "geo": [
     "MYS"
-   ]
+   ],
+   "catalogue_class": "portal"
   },
   {
    "title": "Age dependency ratio",
@@ -4994,7 +5141,8 @@
    "status": "approved",
    "geo": [
     "MYS"
-   ]
+   ],
+   "catalogue_class": "portal"
   },
   {
    "title": "Ageing index (elderly per 100 youth)",
@@ -5029,7 +5177,8 @@
    "status": "approved",
    "geo": [
     "MYS"
-   ]
+   ],
+   "catalogue_class": "portal"
   },
   {
    "title": "Malay population share",
@@ -5063,7 +5212,8 @@
    "status": "approved",
    "geo": [
     "MYS"
-   ]
+   ],
+   "catalogue_class": "portal"
   },
   {
    "title": "Chinese population share",
@@ -5097,7 +5247,8 @@
    "status": "approved",
    "geo": [
     "MYS"
-   ]
+   ],
+   "catalogue_class": "portal"
   },
   {
    "title": "Indian population share",
@@ -5131,7 +5282,8 @@
    "status": "approved",
    "geo": [
     "MYS"
-   ]
+   ],
+   "catalogue_class": "portal"
   },
   {
    "title": "Other Bumiputera share",
@@ -5165,7 +5317,8 @@
    "status": "approved",
    "geo": [
     "MYS"
-   ]
+   ],
+   "catalogue_class": "portal"
   },
   {
    "title": "Non-citizen share",
@@ -5199,7 +5352,8 @@
    "status": "approved",
    "geo": [
     "MYS"
-   ]
+   ],
+   "catalogue_class": "portal"
   },
   {
    "title": "Life expectancy at birth",
@@ -5234,7 +5388,8 @@
    "status": "approved",
    "geo": [
     "MYS"
-   ]
+   ],
+   "catalogue_class": "portal"
   },
   {
    "title": "Life expectancy gap, female minus male",
@@ -5269,7 +5424,8 @@
    "status": "approved",
    "geo": [
     "MYS"
-   ]
+   ],
+   "catalogue_class": "portal"
   },
   {
    "title": "Crude birth rate",
@@ -5304,7 +5460,8 @@
    "status": "approved",
    "geo": [
     "MYS"
-   ]
+   ],
+   "catalogue_class": "portal"
   },
   {
    "title": "Crude death rate",
@@ -5339,7 +5496,8 @@
    "status": "approved",
    "geo": [
     "MYS"
-   ]
+   ],
+   "catalogue_class": "portal"
   },
   {
    "title": "Rate of natural increase",
@@ -5374,7 +5532,8 @@
    "status": "approved",
    "geo": [
     "MYS"
-   ]
+   ],
+   "catalogue_class": "portal"
   },
   {
    "title": "Mean household income",
@@ -5407,7 +5566,8 @@
    "status": "approved",
    "geo": [
     "MYS"
-   ]
+   ],
+   "catalogue_class": "portal"
   },
   {
    "title": "Median household income",
@@ -5440,7 +5600,8 @@
    "status": "approved",
    "geo": [
     "MYS"
-   ]
+   ],
+   "catalogue_class": "portal"
   },
   {
    "title": "Income inequality (Gini)",
@@ -5473,7 +5634,8 @@
    "status": "approved",
    "geo": [
     "MYS"
-   ]
+   ],
+   "catalogue_class": "portal"
   },
   {
    "title": "Absolute poverty incidence",
@@ -5507,7 +5669,8 @@
    "status": "approved",
    "geo": [
     "MYS"
-   ]
+   ],
+   "catalogue_class": "portal"
   },
   {
    "title": "Relative poverty incidence",
@@ -5541,7 +5704,8 @@
    "status": "approved",
    "geo": [
     "MYS"
-   ]
+   ],
+   "catalogue_class": "portal"
   },
   {
    "title": "Mukim population by mukim",
@@ -5573,7 +5737,8 @@
    "status": "approved",
    "geo": [
     "MYS"
-   ]
+   ],
+   "catalogue_class": "portal"
   },
   {
    "title": "Population density per mukim by mukim",
@@ -5606,7 +5771,8 @@
    "status": "approved",
    "geo": [
     "MYS"
-   ]
+   ],
+   "catalogue_class": "portal"
   },
   {
    "title": "Population change 2010-2020 by mukim",
@@ -5640,7 +5806,8 @@
    "status": "approved",
    "geo": [
     "MYS"
-   ]
+   ],
+   "catalogue_class": "portal"
   },
   {
    "title": "Male population by mukim",
@@ -5673,7 +5840,8 @@
    "status": "approved",
    "geo": [
     "MYS"
-   ]
+   ],
+   "catalogue_class": "portal"
   },
   {
    "title": "Female population by mukim",
@@ -5706,7 +5874,8 @@
    "status": "approved",
    "geo": [
     "MYS"
-   ]
+   ],
+   "catalogue_class": "portal"
   },
   {
    "title": "Males per 100 females by mukim",
@@ -5741,7 +5910,8 @@
    "status": "approved",
    "geo": [
     "MYS"
-   ]
+   ],
+   "catalogue_class": "portal"
   },
   {
    "title": "Number of households by mukim",
@@ -5775,7 +5945,8 @@
    "status": "approved",
    "geo": [
     "MYS"
-   ]
+   ],
+   "catalogue_class": "portal"
   },
   {
    "title": "Average household size by mukim",
@@ -5810,7 +5981,8 @@
    "status": "approved",
    "geo": [
     "MYS"
-   ]
+   ],
+   "catalogue_class": "portal"
   },
   {
    "title": "Number of living quarters by mukim",
@@ -5845,7 +6017,8 @@
    "status": "approved",
    "geo": [
     "MYS"
-   ]
+   ],
+   "catalogue_class": "portal"
   },
   {
    "title": "Malay population share by mukim",
@@ -5880,7 +6053,8 @@
    "status": "approved",
    "geo": [
     "MYS"
-   ]
+   ],
+   "catalogue_class": "portal"
   },
   {
    "title": "Chinese population share by mukim",
@@ -5915,7 +6089,8 @@
    "status": "approved",
    "geo": [
     "MYS"
-   ]
+   ],
+   "catalogue_class": "portal"
   },
   {
    "title": "Indian population share by mukim",
@@ -5950,7 +6125,8 @@
    "status": "approved",
    "geo": [
     "MYS"
-   ]
+   ],
+   "catalogue_class": "portal"
   },
   {
    "title": "Other Bumiputera population share by mukim",
@@ -5985,7 +6161,8 @@
    "status": "approved",
    "geo": [
     "MYS"
-   ]
+   ],
+   "catalogue_class": "portal"
   },
   {
    "title": "Non-citizen population share by mukim",
@@ -6020,7 +6197,8 @@
    "status": "approved",
    "geo": [
     "MYS"
-   ]
+   ],
+   "catalogue_class": "portal"
   },
   {
    "title": "Youth population share by mukim",
@@ -6055,7 +6233,8 @@
    "status": "approved",
    "geo": [
     "MYS"
-   ]
+   ],
+   "catalogue_class": "portal"
   },
   {
    "title": "Working-age population share by mukim",
@@ -6090,7 +6269,8 @@
    "status": "approved",
    "geo": [
     "MYS"
-   ]
+   ],
+   "catalogue_class": "portal"
   },
   {
    "title": "Elderly population share by mukim",
@@ -6125,7 +6305,8 @@
    "status": "approved",
    "geo": [
     "MYS"
-   ]
+   ],
+   "catalogue_class": "portal"
   },
   {
    "title": "Total dependency ratio by mukim",
@@ -6160,7 +6341,8 @@
    "status": "approved",
    "geo": [
     "MYS"
-   ]
+   ],
+   "catalogue_class": "portal"
   },
   {
    "title": "Young-age dependency ratio by mukim",
@@ -6195,7 +6377,8 @@
    "status": "approved",
    "geo": [
     "MYS"
-   ]
+   ],
+   "catalogue_class": "portal"
   },
   {
    "title": "Old-age dependency ratio by mukim",
@@ -6227,6 +6410,675 @@
    "value_min": null,
    "value_max": null,
    "ai_confidence": 0.85,
+   "status": "approved",
+   "geo": [
+    "MYS"
+   ],
+   "catalogue_class": "portal"
+  },
+  {
+   "external_key": "dosm:population_district",
+   "catalogue_class": "external",
+   "ingest_group": 1,
+   "title": "Population by district, Malaysia",
+   "description": "Annual district population by sex, age group and ethnicity, published at 160 administrative districts across 16 states. Refreshes annually, unlike the Census 2020 tables several portal indicators still rest on. Source: DOSM, OpenDOSM data catalogue; CSV and Parquet at storage.dosm.gov.my and a JSON API at api.data.gov.my/data-catalogue?id=population_district. Stated coverage 2020-2026; next release stated as 31 Oct 2027.",
+   "theme": "social",
+   "keywords": [
+    "population",
+    "district",
+    "demography",
+    "dosm",
+    "annual"
+   ],
+   "spatial_resolution": "district",
+   "time_start": "2020-01-01",
+   "time_end": "2026-12-31",
+   "update_frequency": "annual",
+   "source_code": "dosm",
+   "access_url": "https://open.dosm.gov.my/data-catalogue/population_district",
+   "format": "parquet",
+   "licence": "cc-by-4.0",
+   "sensitivity": "public",
+   "availability": "available",
+   "portal_layer_id": null,
+   "origin": "open",
+   "unit": "persons",
+   "value_min": null,
+   "value_max": null,
+   "ai_confidence": 0.95,
+   "status": "approved",
+   "geo": [
+    "MYS"
+   ]
+  },
+  {
+   "external_key": "dosm:deaths_district_sex",
+   "catalogue_class": "external",
+   "ingest_group": 1,
+   "title": "Annual deaths by district and sex, Malaysia",
+   "description": "Deaths and crude death rate per 1,000 population for each district and sex, by the deceased's usual residence. Published at 160 administrative districts; DOSM notes the district count rose from 147 to 160 in 2021, so a series crossing that year is not on one geography. Source: DOSM via the National Registration Department; CSV and Parquet at storage.dosm.gov.my/demography. Data as of 2025; next release 31 Oct 2027.",
+   "theme": "social",
+   "keywords": [
+    "deaths",
+    "mortality",
+    "district",
+    "vital statistics",
+    "dosm"
+   ],
+   "spatial_resolution": "district",
+   "time_start": null,
+   "time_end": "2025-12-31",
+   "update_frequency": "annual",
+   "source_code": "dosm",
+   "access_url": "https://open.dosm.gov.my/data-catalogue/deaths_district_sex",
+   "format": "parquet",
+   "licence": "cc-by-4.0",
+   "sensitivity": "public",
+   "availability": "available",
+   "portal_layer_id": null,
+   "origin": "open",
+   "unit": "deaths and deaths per 1,000",
+   "value_min": null,
+   "value_max": null,
+   "ai_confidence": 0.95,
+   "status": "approved",
+   "geo": [
+    "MYS"
+   ]
+  },
+  {
+   "external_key": "dosm:schools_district",
+   "catalogue_class": "external",
+   "ingest_group": 1,
+   "title": "Number of schools by district, Malaysia",
+   "description": "Counts of schools and institutions by district, education stage (primary, secondary, tertiary) and school type, from the Ministry of Education's EMIS. Published at 160 administrative districts, with state rows carrying 'All Districts'. Teacher education institutes, polytechnics and community colleges are available at national level only. A count where the RPI currently uses a distance threshold. Source: DOSM; CSV and Parquet at storage.data.gov.my/education. Data as of 2025; next release 31 Dec 2027.",
+   "theme": "placemaking",
+   "keywords": [
+    "schools",
+    "education",
+    "district",
+    "amenities",
+    "dosm"
+   ],
+   "spatial_resolution": "district",
+   "time_start": null,
+   "time_end": "2025-12-31",
+   "update_frequency": "annual",
+   "source_code": "dosm",
+   "access_url": "https://open.dosm.gov.my/data-catalogue/schools_district",
+   "format": "parquet",
+   "licence": "cc-by-4.0",
+   "sensitivity": "public",
+   "availability": "available",
+   "portal_layer_id": null,
+   "origin": "open",
+   "unit": "schools",
+   "value_min": null,
+   "value_max": null,
+   "ai_confidence": 0.95,
+   "status": "approved",
+   "geo": [
+    "MYS"
+   ]
+  },
+  {
+   "external_key": "dosm:crime_district",
+   "catalogue_class": "external",
+   "ingest_group": 1,
+   "title": "Crimes by district, Malaysia",
+   "description": "Counts by crime category and type, compiled to the UN's International Classification of Crime for Statistical Purposes. PUBLISHED AT POLICE DISTRICT, NOT ADMINISTRATIVE DISTRICT - DOSM's own metadata states the police district 'is different from the administrative district'. Joining on district name will be wrong in places: 152 police districts against 160 administrative ones, five name mismatches, one police district covering two administrative districts, and the Kuala Lumpur police districts absent from the administrative list entirely. Use the crosswalk before joining. Source: DOSM; CSV and Parquet at storage.data.gov.my/publicsafety. Data as of 31 Dec 2023; next release stated as 31 Dec 2027.",
+   "theme": "social",
+   "keywords": [
+    "crime",
+    "police district",
+    "safety",
+    "dosm",
+    "crosswalk"
+   ],
+   "spatial_resolution": "district",
+   "time_start": null,
+   "time_end": "2023-12-31",
+   "update_frequency": "annual",
+   "source_code": "dosm",
+   "access_url": "https://open.dosm.gov.my/data-catalogue/crime_district",
+   "format": "parquet",
+   "licence": "cc-by-4.0",
+   "sensitivity": "public",
+   "availability": "available",
+   "portal_layer_id": null,
+   "origin": "open",
+   "unit": "offences",
+   "value_min": null,
+   "value_max": null,
+   "ai_confidence": 0.95,
+   "status": "approved",
+   "geo": [
+    "MYS"
+   ]
+  },
+  {
+   "external_key": "dosm:hh_access_amenities",
+   "catalogue_class": "external",
+   "ingest_group": 1,
+   "title": "Household access to basic amenities by state and district",
+   "description": "Percentage of households with electricity, piped water and sanitary latrines, tabulated from the Household Income and Expenditure Survey. Already the basis of portal indicators for electricity access and treated piped water, which the catalogue held only as derived layers until now. HIES runs at least twice in any five years, so this is not an annual series despite the annual date field. Source: DOSM; Parquet at storage.dosm.gov.my/hies/hh_access_amenities.parquet.",
+   "theme": "social",
+   "keywords": [
+    "amenities",
+    "electricity",
+    "water",
+    "sanitation",
+    "hies",
+    "district"
+   ],
+   "spatial_resolution": "district",
+   "time_start": null,
+   "time_end": null,
+   "update_frequency": "per survey round",
+   "source_code": "dosm",
+   "access_url": "https://open.dosm.gov.my/data-catalogue/hh_access_amenities",
+   "format": "parquet",
+   "licence": "cc-by-4.0",
+   "sensitivity": "public",
+   "availability": "available",
+   "portal_layer_id": null,
+   "origin": "open",
+   "unit": "% of households",
+   "value_min": null,
+   "value_max": null,
+   "ai_confidence": 0.95,
+   "status": "approved",
+   "geo": [
+    "MYS"
+   ]
+  },
+  {
+   "external_key": "dosm:air_pollution",
+   "catalogue_class": "external",
+   "ingest_group": 1,
+   "title": "Monthly air pollution, Malaysia",
+   "description": "Monthly averages compiled from hourly observations at Department of Environment monitoring stations. The catalogue page does not state whether the published table is by state, district or station, so the geography must be read from the file before use - it is recorded here as unstated rather than guessed. The page also carries an inconsistency: data as of 31 Dec 2024, last updated 30 Sep 2026. Source: DOSM, from DOE; CSV and Parquet, with the open API.",
+   "theme": "climate",
+   "keywords": [
+    "air quality",
+    "pollution",
+    "doe",
+    "monthly",
+    "dosm"
+   ],
+   "spatial_resolution": null,
+   "time_start": null,
+   "time_end": "2024-12-31",
+   "update_frequency": "monthly",
+   "source_code": "dosm",
+   "access_url": "https://open.dosm.gov.my/data-catalogue/air_pollution",
+   "format": "parquet",
+   "licence": "cc-by-4.0",
+   "sensitivity": "public",
+   "availability": "available",
+   "portal_layer_id": null,
+   "origin": "open",
+   "unit": null,
+   "value_min": null,
+   "value_max": null,
+   "ai_confidence": 0.85,
+   "status": "approved",
+   "geo": [
+    "MYS"
+   ]
+  },
+  {
+   "external_key": "dosm:my_local_stats",
+   "catalogue_class": "external",
+   "ingest_group": 2,
+   "title": "My Local Stats, Malaysia, State and Administrative District",
+   "description": "DOSM's district statistical series: 101 indicators at administrative district level across 156 districts, with an interactive platform and one publication per district. Published indicators include clinics, police and fire stations, service centres for persons with disabilities, children and the elderly, and public toilets - the closest thing in Malaysian open data to a ready-made measure of institutional and service capacity, which the RPI has none of. The constraint is format, not licence: it is published as an interactive visualisation and as publications, not as a downloadable table, so ingest means extraction. The 2025 edition covers 23 domains.",
+   "theme": "social",
+   "keywords": [
+    "my local stats",
+    "district",
+    "amenities",
+    "services",
+    "dosm"
+   ],
+   "spatial_resolution": "district",
+   "time_start": null,
+   "time_end": null,
+   "update_frequency": "annual",
+   "source_code": "dosm",
+   "access_url": "https://www.dosm.gov.my/portal-main/release-archive/my-local-stats--malaysia-state--administrative-district",
+   "format": "pdf",
+   "licence": "gov-open",
+   "sensitivity": "public",
+   "availability": "available",
+   "portal_layer_id": null,
+   "origin": "open",
+   "unit": null,
+   "value_min": null,
+   "value_max": null,
+   "ai_confidence": 0.85,
+   "status": "approved",
+   "geo": [
+    "MYS"
+   ]
+  },
+  {
+   "external_key": "dosm:sdg_district",
+   "catalogue_class": "external",
+   "ingest_group": 2,
+   "title": "SDG Indicators, Malaysia, state and district series",
+   "description": "Malaysia's national Sustainable Development Goal indicator series. The 2023 report carried 196 indicators, of which 82 are published at state level and 26 at district level. For an index looking for externally validated measures this is the most defensible source available: maintained annually by the national statistics office and aligned to a framework partners already report against. Published as a report rather than as a district table, so the 26 district series need extracting.",
+   "theme": "social",
+   "keywords": [
+    "sdg",
+    "indicators",
+    "district",
+    "dosm",
+    "benchmark"
+   ],
+   "spatial_resolution": "district",
+   "time_start": null,
+   "time_end": null,
+   "update_frequency": "annual",
+   "source_code": "dosm",
+   "access_url": "https://www.dosm.gov.my/portal-main/release-content/sustainable-development-goals-sdg-indicators--malaysia--state2024",
+   "format": "pdf",
+   "licence": "gov-open",
+   "sensitivity": "public",
+   "availability": "available",
+   "portal_layer_id": null,
+   "origin": "open",
+   "unit": null,
+   "value_min": null,
+   "value_max": null,
+   "ai_confidence": 0.8,
+   "status": "approved",
+   "geo": [
+    "MYS"
+   ]
+  },
+  {
+   "external_key": "worldclim:cmip6_downscaled",
+   "catalogue_class": "external",
+   "ingest_group": 2,
+   "title": "WorldClim 2.1 downscaled CMIP6 climate projections",
+   "description": "Future monthly temperature and precipitation downscaled to 30 arc-seconds, by global climate model, shared socioeconomic pathway and twenty-year period. This is the forward-looking gap in both the Atlas and the RPI: every climate layer in the portal is observed and every climate indicator in the index is a historical climatology. One Malaysia file, SSP1-2.6 for 2021-2040, already sits in Think City's SharePoint; adding the remaining pathways would let the index carry a range rather than a single path.",
+   "theme": "climate",
+   "keywords": [
+    "cmip6",
+    "projection",
+    "ssp",
+    "downscaled",
+    "future climate"
+   ],
+   "spatial_resolution": "raster",
+   "time_start": "2021-01-01",
+   "time_end": "2040-12-31",
+   "update_frequency": "per release",
+   "source_code": "worldclim",
+   "access_url": "https://worldclim.org/data/cmip6/cmip6climate.html",
+   "format": "geotiff",
+   "licence": "cc-by-4.0",
+   "sensitivity": "public",
+   "availability": "available",
+   "portal_layer_id": null,
+   "origin": "open",
+   "unit": null,
+   "value_min": null,
+   "value_max": null,
+   "ai_confidence": 0.85,
+   "status": "approved",
+   "geo": [
+    "MYS"
+   ]
+  },
+  {
+   "external_key": "osm:malaysia_hdx",
+   "catalogue_class": "external",
+   "ingest_group": 2,
+   "title": "OpenStreetMap feature extracts for Malaysia, via HDX",
+   "description": "GIS-ready country extracts of roads, buildings, points of interest and waterways, cut to Malaysia and republished on the Humanitarian Data Exchange. The portal already derives at least four layers from OpenStreetMap - walkability and amenity measures among them - and an Atlas user cannot currently see that dependency, because only the derived layers are catalogued. Cataloguing the extracts makes the upstream visible and gives anyone wanting raw features a route to them. ODbL requires share-alike on derived databases.",
+   "theme": "placemaking",
+   "keywords": [
+    "openstreetmap",
+    "osm",
+    "buildings",
+    "roads",
+    "amenities",
+    "hdx"
+   ],
+   "spatial_resolution": null,
+   "time_start": null,
+   "time_end": null,
+   "update_frequency": "continuous",
+   "source_code": "osm",
+   "access_url": "https://data.humdata.org/organization/hot",
+   "format": "shp",
+   "licence": "odbl",
+   "sensitivity": "public",
+   "availability": "available",
+   "portal_layer_id": null,
+   "origin": "open",
+   "unit": null,
+   "value_min": null,
+   "value_max": null,
+   "ai_confidence": 0.85,
+   "status": "approved",
+   "geo": [
+    "MYS"
+   ]
+  },
+  {
+   "external_key": "nerc-eidc:landuse_peninsular_2018",
+   "catalogue_class": "external",
+   "ingest_group": 2,
+   "title": "Land use map of Peninsular Malaysia 2018, 25 m grid",
+   "description": "Gridded land use at 25 m, reclassified from PLANMalaysia polygon data and published by NERC's Environmental Information Data Centre under the Open Government Licence. This is the usable open derivative of land use data that is otherwise not open by default. Peninsula only - it covers neither Sabah nor Sarawak, so any indicator built from it would be missing 56 of 160 districts.",
+   "theme": "placemaking",
+   "keywords": [
+    "land use",
+    "peninsular malaysia",
+    "planmalaysia",
+    "raster",
+    "2018"
+   ],
+   "spatial_resolution": "raster",
+   "time_start": "2018-01-01",
+   "time_end": "2018-12-31",
+   "update_frequency": "one-off",
+   "source_code": "nerc-eidc",
+   "access_url": "https://www.data.gov.uk/dataset/a-land-use-map-of-peninsular-malaysia-for-the-year-2018-25m-grid",
+   "format": "geotiff",
+   "licence": "ogl-uk",
+   "sensitivity": "public",
+   "availability": "available",
+   "portal_layer_id": null,
+   "origin": "open",
+   "unit": null,
+   "value_min": null,
+   "value_max": null,
+   "ai_confidence": 0.9,
+   "status": "approved",
+   "geo": [
+    "MYS"
+   ]
+  },
+  {
+   "external_key": "zenodo:infra_climate_starter_kit",
+   "catalogue_class": "external",
+   "ingest_group": 2,
+   "title": "Infrastructure Climate Resilience Data Starter Kit for Malaysia",
+   "description": "An assembly of global open hazard and infrastructure datasets pre-cut to Malaysia: built-up area, roads, railways, power plants and transmission lines. Worth treating as a shortcut rather than a source - a quick way to see what exists before deciding what to pull from each original publisher, since anything used in anger should be traced back to its own upstream.",
+   "theme": "climate",
+   "keywords": [
+    "infrastructure",
+    "hazard",
+    "resilience",
+    "zenodo",
+    "starter kit"
+   ],
+   "spatial_resolution": null,
+   "time_start": null,
+   "time_end": null,
+   "update_frequency": "one-off",
+   "source_code": "zenodo",
+   "access_url": "https://zenodo.org/records/16540202",
+   "format": "other",
+   "licence": "cc-by-4.0",
+   "sensitivity": "public",
+   "availability": "available",
+   "portal_layer_id": null,
+   "origin": "open",
+   "unit": null,
+   "value_min": null,
+   "value_max": null,
+   "ai_confidence": 0.8,
+   "status": "approved",
+   "geo": [
+    "MYS"
+   ]
+  },
+  {
+   "external_key": "doe:apims",
+   "catalogue_class": "external",
+   "ingest_group": 2,
+   "title": "Air Pollutant Index Management System (APIMS), live",
+   "description": "The Department of Environment's live Air Pollutant Index from 68 continuous monitoring stations nationally - a denser network than the meteorological stations the RPI currently interpolates its climate indicators from, though still sparse for district work. DOE has publicly advised that its index rather than international platforms should be the reference for Malaysian air quality, because the calculation methods differ. Station-level, not district: it answers a different question from the DOSM monthly series, which is why both are catalogued.",
+   "theme": "climate",
+   "keywords": [
+    "api",
+    "air quality",
+    "apims",
+    "doe",
+    "stations",
+    "live"
+   ],
+   "spatial_resolution": "point",
+   "time_start": null,
+   "time_end": null,
+   "update_frequency": "hourly",
+   "source_code": "doe",
+   "access_url": "https://apims.doe.gov.my",
+   "format": "api",
+   "licence": "gov-open",
+   "sensitivity": "public",
+   "availability": "available",
+   "portal_layer_id": null,
+   "origin": "open",
+   "unit": null,
+   "value_min": null,
+   "value_max": null,
+   "ai_confidence": 0.8,
+   "status": "approved",
+   "geo": [
+    "MYS"
+   ]
+  },
+  {
+   "external_key": "jmm:museums_open_data",
+   "catalogue_class": "external",
+   "ingest_group": 2,
+   "title": "Department of Museums Malaysia open data",
+   "description": "Museums under JMM administration, with visitor statistics by year and by origin (local and foreign), plus collection and conservation series. The visitor series is the most interesting unused measure in this theme: asset counts say what a district has, visitor numbers say whether anyone goes, and the second is the stronger measure for a placemaking or resilience argument. Covers the 22 museums JMM administers, not Malaysia's museums as a whole, and is published per museum rather than coded to district.",
+   "theme": "heritage",
+   "keywords": [
+    "museums",
+    "visitors",
+    "heritage",
+    "culture",
+    "jmm"
+   ],
+   "spatial_resolution": "point",
+   "time_start": null,
+   "time_end": null,
+   "update_frequency": "annual",
+   "source_code": "jmm",
+   "access_url": "https://www.jmm.gov.my/en/content/open-data",
+   "format": "xlsx",
+   "licence": "gov-open",
+   "sensitivity": "public",
+   "availability": "available",
+   "portal_layer_id": null,
+   "origin": "open",
+   "unit": null,
+   "value_min": null,
+   "value_max": null,
+   "ai_confidence": 0.85,
+   "status": "approved",
+   "geo": [
+    "MYS"
+   ]
+  },
+  {
+   "external_key": "unesco:world_heritage_my",
+   "catalogue_class": "external",
+   "ingest_group": 2,
+   "title": "UNESCO World Heritage properties in Malaysia",
+   "description": "The inscribed properties: the historic cities of George Town and Melaka, the Lenggong Valley archaeological heritage, Gunung Mulu National Park and Kinabalu Park. Small in number and high in significance - a natural anchor layer rather than the basis of an indicator, since four or five sites across 160 districts cannot discriminate between places. Reuse terms are UNESCO's own and should be confirmed before redistribution.",
+   "theme": "heritage",
+   "keywords": [
+    "unesco",
+    "world heritage",
+    "george town",
+    "melaka",
+    "lenggong"
+   ],
+   "spatial_resolution": "point",
+   "time_start": null,
+   "time_end": null,
+   "update_frequency": "as inscribed",
+   "source_code": "unesco",
+   "access_url": "https://whc.unesco.org/en/statesparties/my",
+   "format": "json",
+   "licence": "unknown",
+   "sensitivity": "public",
+   "availability": "available",
+   "portal_layer_id": null,
+   "origin": "open",
+   "unit": null,
+   "value_min": null,
+   "value_max": null,
+   "ai_confidence": 0.8,
+   "status": "approved",
+   "geo": [
+    "MYS"
+   ]
+  },
+  {
+   "external_key": "motac:culture_sector",
+   "catalogue_class": "external",
+   "ingest_group": 2,
+   "title": "MOTAC culture sector statistics",
+   "description": "Sector statistics across Jabatan Warisan Negara, the Department of Museums, JKKN, the National Archives and the National Library, published as data books. Sector-level rather than site-level, so it describes the national culture portfolio rather than any district. NOT VERIFIED: identified from a published data book rather than from a live catalogue. Confirm the current release and its contents with MOTAC before planning around it.",
+   "theme": "heritage",
+   "keywords": [
+    "motac",
+    "culture",
+    "arts",
+    "sector statistics",
+    "unverified"
+   ],
+   "spatial_resolution": "country",
+   "time_start": null,
+   "time_end": null,
+   "update_frequency": "annual",
+   "source_code": "motac",
+   "access_url": "https://www.motac.gov.my",
+   "format": "pdf",
+   "licence": "gov-open",
+   "sensitivity": "public",
+   "availability": "available",
+   "portal_layer_id": null,
+   "origin": "open",
+   "unit": null,
+   "value_min": null,
+   "value_max": null,
+   "ai_confidence": 0.5,
+   "status": "approved",
+   "geo": [
+    "MYS"
+   ]
+  },
+  {
+   "external_key": "jwn:heritage_register",
+   "catalogue_class": "external",
+   "ingest_group": 3,
+   "title": "National Heritage Register, Jabatan Warisan Negara",
+   "description": "Malaysia's statutory register of gazetted sites, buildings, objects and intangible heritage - exactly the kind of authoritative national list a catalogue wants, published as category PDFs rather than as data. The portal's Heritage Atlas was built by scraping and geocoding it: 67 sites scraped, 44 geocoded with confidence, 5 approximate, 16 unresolved. The 16 are mostly Kuala Lumpur colonial government buildings listed under Malay administrative names that no geocoder resolves, which is a names problem rather than a technical one. Recommended: approach JWN for a structured extract rather than continuing to scrape, which would convert the weakest theme in the Atlas into one with an authoritative national source behind it.",
+   "theme": "heritage",
+   "keywords": [
+    "heritage register",
+    "gazetted",
+    "jwn",
+    "warisan",
+    "scraped"
+   ],
+   "spatial_resolution": "point",
+   "time_start": null,
+   "time_end": null,
+   "update_frequency": "as gazetted",
+   "source_code": "jwn",
+   "access_url": "https://www.heritage.gov.my/en/kenali-daftar-warisan.html",
+   "format": "pdf",
+   "licence": "gov-open",
+   "sensitivity": "public",
+   "availability": "available",
+   "portal_layer_id": null,
+   "origin": "open",
+   "unit": null,
+   "value_min": null,
+   "value_max": null,
+   "ai_confidence": 0.9,
+   "status": "approved",
+   "geo": [
+    "MYS"
+   ]
+  },
+  {
+   "external_key": "planmalaysia:iplan",
+   "catalogue_class": "external",
+   "ingest_group": 3,
+   "title": "PLANMalaysia I-Plan integrated land use",
+   "description": "Integrated land use data covering 101 local authorities, presented at FOSS4G 2025 as built on open geospatial technologies. The underlying polygons are not open by default; access terms need settling with PLANMalaysia. Catalogued as a known source with restricted access so the Atlas records what exists rather than only what Think City holds. NOT VERIFIED: access terms and current district coverage were read from secondary descriptions, not from the system itself.",
+   "theme": "placemaking",
+   "keywords": [
+    "land use",
+    "planmalaysia",
+    "iplan",
+    "restricted",
+    "unverified"
+   ],
+   "spatial_resolution": "district",
+   "time_start": null,
+   "time_end": null,
+   "update_frequency": "unknown",
+   "source_code": "planmalaysia",
+   "access_url": "https://www.planmalaysia.gov.my",
+   "format": "other",
+   "licence": "restricted",
+   "sensitivity": "public",
+   "availability": "restricted",
+   "portal_layer_id": null,
+   "origin": "open",
+   "unit": null,
+   "value_min": null,
+   "value_max": null,
+   "ai_confidence": 0.5,
+   "status": "approved",
+   "geo": [
+    "MYS"
+   ]
+  },
+  {
+   "external_key": "mygdi:geospatial",
+   "catalogue_class": "external",
+   "ingest_group": 3,
+   "title": "MyGDI national geospatial data infrastructure",
+   "description": "The formal route to authoritative cadastral and topographic layers through the Land, Survey and Geospatial Division. It operates under the Fees Act 1951 for survey and mapping data rather than as an open portal, so it belongs in the Atlas as a known source with restricted access rather than as something to ingest. NOT VERIFIED: access terms were read from secondary descriptions, not from the system itself.",
+   "theme": "placemaking",
+   "keywords": [
+    "mygdi",
+    "geospatial",
+    "cadastral",
+    "restricted",
+    "unverified"
+   ],
+   "spatial_resolution": null,
+   "time_start": null,
+   "time_end": null,
+   "update_frequency": "unknown",
+   "source_code": "mygdi",
+   "access_url": "https://www.nres.gov.my/en-my/Core/Geospatial/Pages/default.aspx",
+   "format": "other",
+   "licence": "restricted",
+   "sensitivity": "public",
+   "availability": "restricted",
+   "portal_layer_id": null,
+   "origin": "open",
+   "unit": null,
+   "value_min": null,
+   "value_max": null,
+   "ai_confidence": 0.5,
    "status": "approved",
    "geo": [
     "MYS"
