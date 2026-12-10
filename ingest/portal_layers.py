@@ -39,26 +39,77 @@ THEME_RULES = [
                      "occurrence", "lecz", "desert"]),
 ]
 
-# source = first match on col/label/attribution
+# source = first match on col/label/attribution.
+#
+# Three corrections here were made against the portal's own GUIDE source lines,
+# which state each layer's upstream:
+#   - human_modification and travel_time were classed as Think City products.
+#     They are not: GUIDE names CSP's Global Human Modification index and
+#     Oxford/MAP's accessibility surfaces.
+#   - "smod" sat under esa-worldcover, but the Settlement Model Grid is GHSL.
+#   - chirps matched the bare substring "rain", which is inside "Terrain
+#     slope" - so the slope layer was attributed to a rainfall dataset.
+#     "rainfall" is the term actually meant.
 SOURCE_RULES = [
     ("think-city",    ["cvi", "cfc", "compound_desert", "walkab", "rural_isolation", "informal",
-                       "intervention", "poverty_proxy", "blue_green", "human_modification",
-                       "travel_time"]),
+                       "intervention", "poverty_proxy", "blue_green"]),
     ("era5",          ["mean_temp", "max_monthly_temp", "hottest", "mean annual temp"]),
     ("landsat",       ["lst", "uhi", "land surface temp"]),
-    ("chirps",        ["precip", "wettest", "rain"]),
+    ("chirps",        ["precip", "wettest", "rainfall"]),
     ("sentinel-2",    ["ndvi", "vegetation"]),
     ("hansen",        ["tree_cover", "treecover", "tree cover"]),
     ("viirs",         ["avg_rad", "nightlight", "viirs"]),
     ("sentinel-5p",   ["no2", "no₂"]),
     ("modis",         ["burn", "fire"]),
     ("worldpop",      ["worldpop", "pop_change", "population"]),
-    ("ghsl",          ["built_surface", "built-up", "ghsl"]),
-    ("esa-worldcover",["land_cover", "worldcover", "settlement_type", "smod"]),
+    ("ghsl",          ["built_surface", "built-up", "ghsl", "smod", "settlement_type"]),
+    ("esa-worldcover",["land_cover", "worldcover"]),
+    ("csp",           ["human_modification", "human modification"]),
+    ("map-oxford",    ["travel_time", "accessibility to cities", "accessibility to healthcare"]),
     ("jrc",           ["jrc", "surface water", "occurrence", "seasonality", "water"]),
     ("srtm",          ["elevation", "slope", "lecz", "srtm"]),
     ("gee",           ["flood", "landslide"]),
 ]
+
+# Matched against a GUIDE source line, which names the collection outright.
+# Only consulted where SOURCE_RULES fell through to the generic "gee", and
+# never for a line that opens "Composite" / "GEE composite": those are Think
+# City's own models, and picking one of their many inputs would misattribute
+# the layer to a dataset that merely fed it.
+GUIDE_SOURCE_RULES = [
+    ("landsat",       ["landsat"]),
+    ("era5",          ["era5"]),
+    ("viirs",         ["viirs"]),
+    ("sentinel-5p",   ["sentinel-5p", "tropomi"]),
+    ("sentinel-2",    ["sentinel-2"]),
+    ("hansen",        ["hansen", "global forest change"]),
+    ("esa-worldcover",["worldcover"]),
+    ("ghsl",          ["global human settlement", "ghsl"]),
+    ("modis",         ["modis", "mcd14", "vnp14", "active fire"]),
+    ("chirps",        ["chirps"]),
+    ("worldpop",      ["worldpop"]),
+    ("map-oxford",    ["oxford/map", "accessibility to"]),
+    ("csp",           ["human modification", "(ghm)"]),
+    ("nasa",          ["global landslide"]),
+    ("jrc",           ["jrc", "global surface water"]),
+    ("srtm",          ["srtm"]),
+]
+
+COMPOSITE_OPENERS = ("composite", "gee composite", "think city")
+
+
+def guide_source(src_line, fallback):
+    """Refine a source code using the layer's stated provenance.
+
+    Only steps in where the keyword rules gave up (the generic "gee"), and
+    leaves Think City's own composites alone.
+    """
+    line = (src_line or "").strip()
+    if not line or fallback != "gee":
+        return fallback
+    if line.lower().startswith(COMPOSITE_OPENERS):
+        return fallback
+    return first_match(line, GUIDE_SOURCE_RULES, fallback)
 
 # PROV's source strings name a publisher in prose; map that to a vocab_source
 # code. Order matters: "Forestry Department via DOSM" is published by DOSM.
@@ -142,6 +193,18 @@ def kw(*parts):
     return out[:8]
 
 
+def stated_years(*strings):
+    """year_span() as the date strings the dataset table expects.
+
+    p.year_span returns integers; time_start and time_end are date columns, so
+    they need widening to the full year, as years() does.
+    """
+    a, b = p.year_span(*strings)
+    if a is None:
+        return (None, None)
+    return (f"{a:04d}-01-01", f"{b:04d}-12-31")
+
+
 def indicator_title(meta, domain, short):
     """M.meta[domain] rows are [short_name, full_title, direction]."""
     for row in meta.get(domain, []):
@@ -166,6 +229,7 @@ def build(portal_path):
     gee = p.parse_gee_cols(t)
     raster = p.parse_raster(t)
     hexdesc = p.parse_hexgroups(t)
+    guide = p.parse_guide(t)
 
     # district + mukim registries
     prov = p.parse_prov(t)
@@ -233,16 +297,35 @@ def build(portal_path):
             status="draft", geo=["MYS"], lineage=[]))
 
     # ── D. Derived hex indicators ──
+    # The portal states each layer's provenance in GUIDE: a plain description
+    # and, after a bold "Source:" marker, the upstream collection with its
+    # version and compositing window. Preferred over anything derived from the
+    # column name, and good enough to lift these off the floor confidence.
     for col, c in gee.items():
         hd = hexdesc.get(col, {})
         label = c["label"]
-        desc = hd.get("desc") or label
-        src = first_match(col + " " + label, SOURCE_RULES, "gee")
-        ys, ye = years(col, label)
+        g = guide.get("hx_" + col, {})
+        blurb, src_line = g.get("blurb", ""), g.get("source", "")
+        desc = blurb or hd.get("desc") or label
+
+        src = guide_source(src_line, first_match(col + " " + label, SOURCE_RULES, "gee"))
+        ys, ye = stated_years(src_line, blurb)
+        if ys is None:
+            ys, ye = years(col, label)
+
+        body = f"{desc} Hex indicator, aggregatable to mukim / district / state."
+        if src_line:
+            body += f" Source: {src_line}"
+        # Theme is matched on the column, label and hex-group description only.
+        # THEME_RULES match bare substrings, so longer prose misfires on them -
+        # "agriculture" contains "culture", which reads as heritage, and "urban
+        # heat islands" reads as placemaking rather than climate. The GUIDE
+        # blurb and source line belong in the description, not in this.
+        theme_text = col + " " + label + " " + (hd.get("desc") or "")
         records.append(dict(
             title=label,
-            description=f"{desc}. Derived hex indicator, aggregatable to mukim / district / state.",
-            theme=first_match(col + " " + label + " " + desc, THEME_RULES, "climate"),
+            description=body,
+            theme=first_match(theme_text, THEME_RULES, "climate"),
             keywords=kw(label, hd.get("group", ""), "hex", "indicator"),
             spatial_resolution="hex", time_start=ys, time_end=ye, update_frequency="annual",
             source_code=src, access_url=PORTAL_URL, format="json",
@@ -250,7 +333,9 @@ def build(portal_path):
             sensitivity="internal" if src == "think-city" else "public",
             availability="available", portal_layer_id="hx_" + col, origin="internal",
             unit=c["unit"] or None, value_min=c["mn"], value_max=c["mx"],
-            ai_confidence=0.6, status="draft", geo=["MYS"], lineage=[]))
+            # stated upstream, so no longer a guess from the column name
+            ai_confidence=0.85 if src_line else 0.6,
+            status="draft", geo=["MYS"], lineage=[]))
 
     # ── E. District resilience indicators (the IND matrix) ──
     # 160 districts x 83 indicator columns. Each column is a dataset; the
@@ -280,33 +365,55 @@ def build(portal_path):
             desc = (f"{rationale} Source: {source_text} ({ref_year}).{geo_note}"
                     f" Scored 0-1 on the portal for the {domain} domain of the "
                     f"resilience index.{coverage}")
+            theme_text = col + " " + title + " " + (rationale or "")
             confidence = 0.85
             origin = "internal" if src == "think-city" else "open"
             sensitivity = "internal" if src == "think-city" else "public"
             licence = "cc-by-4.0" if src == "think-city" else "gov-open"
             lineage = []
         else:
-            # district aggregate of a hex layer
+            # district aggregate of a hex layer: inherit the hex layer's stated
+            # provenance from GUIDE
             gcol = short if short in gee else HEX_ALIAS.get(short)
             hx = hex_by_col.get(gcol)
             label = gee[gcol]["label"] if gcol in gee else title
-            src = first_match(col + " " + label, SOURCE_RULES, "gee")
-            ys, ye = years(col, label)
+            g = guide.get("hx_" + gcol, {}) if gcol else {}
+            src_line = g.get("source", "")
+
+            src = guide_source(src_line, first_match(col + " " + label, SOURCE_RULES, "gee"))
+            ys, ye = stated_years(src_line, g.get("blurb", ""))
+            if ys is None:
+                ys, ye = years(col, label)
+
             desc = (f"{label}, aggregated from the portal's hex grid to district level "
                     f"and scored 0-1 for the {domain} domain of the resilience "
                     f"index.{coverage}")
-            confidence = 0.6
+            theme_text = col + " " + title + " " + desc
+            if src_line:
+                desc += f" Source: {src_line}"
+            # the upstream is stated, but how hex cells roll up to district and
+            # how the raw value becomes a 0-1 score are not written down
+            # anywhere, so these sit a step below the hex layers themselves
+            confidence = 0.8 if src_line else 0.6
             origin = "internal"
             sensitivity = "internal" if src == "think-city" else "public"
             licence = "cc-by-4.0"
             lineage = [("derived_from", hx)] if hx else []
             if hx:
-                title = f"{label} (district aggregate)"
+                # Keep the indicator's own title from M.meta rather than the hex
+                # layer's label. Several IND columns aggregate the same hex
+                # layer - annual vs mean annual precipitation, burn count vs
+                # burn count per hex - and the hex label collapses them into
+                # one name. M.meta tells them apart.
+                title = f"{title} (district aggregate)"
 
         records.append(dict(
             title=title,
             description=desc,
-            theme=first_match(col + " " + title + " " + desc, THEME_RULES, fallback_theme),
+            # theme_text is the description as it stood before the stated
+            # source line was appended: that prose misfires on THEME_RULES'
+            # bare substrings ("agriculture" contains "culture")
+            theme=first_match(theme_text, THEME_RULES, fallback_theme),
             keywords=kw(title, domain, "district", "indicator", "resilience"),
             spatial_resolution="district", time_start=ys, time_end=ye,
             update_frequency="annual", source_code=src, access_url=PORTAL_URL,

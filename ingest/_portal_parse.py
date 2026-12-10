@@ -357,3 +357,56 @@ def parse_prov(text):
     for m in re.finditer(r"\b(HIES|BASIC|MET)\s*=\s*('(?:[^'\\]|\\.)*')", text):
         consts[m.group(1)] = js_value(m.group(2))
     return parse_registry(text, "PROV", consts) or {}
+
+
+def parse_guide(text):
+    """GUIDE: layer key -> {name, lede, ask}.
+
+    The lede is prose plus, after a bold "Source:" marker, the layer's stated
+    provenance - the upstream collection, its version and often the compositing
+    window. Returns each entry with that split out as `blurb` and `source`.
+    """
+    guide = parse_registry(text, "GUIDE") or {}
+    out = {}
+    for key, g in guide.items():
+        if not isinstance(g, dict):
+            continue
+        lede = g.get("lede", "") or ""
+        m = re.search(r"<b>\s*Source:\s*</b>\s*(.*)$", lede, re.S | re.I)
+        source = strip_tags(m.group(1)) if m else ""
+        blurb = strip_tags(lede[:m.start()] if m else lede)
+        out[key] = {"name": g.get("name", ""), "blurb": blurb,
+                    "source": source, "lede": lede}
+    return out
+
+
+def strip_tags(s):
+    s = re.sub(r"<[^>]+>", " ", s or "")
+    s = (s.replace("&amp;", "&").replace("&lt;", "<").replace("&gt;", ">")
+          .replace("&nbsp;", " ").replace("&#39;", "'").replace("&quot;", '"'))
+    return re.sub(r"\s+", " ", s).strip()
+
+
+def year_span(*strings):
+    """First plausible year or year range in the text, as (start, end).
+
+    Handles "1981-2023", "2023-24" (the short second year) and a bare year.
+    Returns (None, None) when nothing year-like is there, which is the right
+    answer for a terrain layer rather than a gap.
+    """
+    for s in strings:
+        if not s:
+            continue
+        m = re.search(r"\b((?:19|20)\d{2})\s*[-–]\s*((?:19|20)?\d{2})\b", s)
+        if m:
+            a = int(m.group(1))
+            b = int(m.group(2))
+            if b < 100:                      # "2023-24" -> 2024
+                b += (a // 100) * 100
+            if b >= a:
+                return a, b
+        m = re.search(r"\b((?:19|20)\d{2})\b", s)
+        if m:
+            y = int(m.group(1))
+            return y, y
+    return None, None
