@@ -108,3 +108,252 @@ def parse_hexgroups(text):
 def footer_note(text):
     m = re.search(r"Sources:\s*(.*?)</div>", text, re.S)
     return re.sub(r"<[^>]+>", "", m.group(1)).strip() if m else ""
+
+
+# ─────────────────────────────────────────────────────────────
+# Tolerant JS value parser.
+#
+# The later portal registries were appended by hand over time, so one literal
+# can mix double-quoted JSON with single-quoted JS, bare identifier keys, and
+# string concatenation against a const defined just above it (PROV uses HIES,
+# BASIC and MET that way). json.loads chokes on all three. This reads the
+# literal directly instead, and returns the sentinel SKIP for any value it
+# cannot represent (arrow functions in DLAYERS' `fmt`, mainly), so the caller
+# can drop that key and keep the rest of the object.
+# ─────────────────────────────────────────────────────────────
+
+SKIP = object()
+
+_WS = " \t\r\n"
+_IDENT_START = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ_$"
+_IDENT = _IDENT_START + "0123456789"
+
+
+class JSParseError(ValueError):
+    pass
+
+
+class _JS:
+    def __init__(self, text, consts=None):
+        self.s = text
+        self.i = 0
+        self.consts = consts or {}
+
+    # -- helpers ------------------------------------------------------
+    def ws(self):
+        while self.i < len(self.s):
+            c = self.s[self.i]
+            if c in _WS:
+                self.i += 1
+            elif self.s.startswith("/*", self.i):
+                end = self.s.find("*/", self.i + 2)
+                self.i = len(self.s) if end < 0 else end + 2
+            elif self.s.startswith("//", self.i):
+                end = self.s.find("\n", self.i)
+                self.i = len(self.s) if end < 0 else end + 1
+            else:
+                return
+
+    def peek(self):
+        self.ws()
+        return self.s[self.i] if self.i < len(self.s) else ""
+
+    def eat(self, ch):
+        if self.peek() != ch:
+            raise JSParseError(f"expected {ch!r} at {self.i}: {self.s[self.i:self.i+40]!r}")
+        self.i += 1
+
+    # -- scalars ------------------------------------------------------
+    def string(self):
+        q = self.s[self.i]
+        self.i += 1
+        out = []
+        while self.i < len(self.s):
+            c = self.s[self.i]
+            if c == "\\":
+                nxt = self.s[self.i + 1]
+                if nxt == "u":
+                    out.append(chr(int(self.s[self.i + 2:self.i + 6], 16)))
+                    self.i += 6
+                    continue
+                out.append({"n": "\n", "t": "\t", "r": "\r", "b": "\b",
+                            "f": "\f", "0": "\0"}.get(nxt, nxt))
+                self.i += 2
+                continue
+            if c == q:
+                self.i += 1
+                return "".join(out)
+            out.append(c)
+            self.i += 1
+        raise JSParseError("unterminated string")
+
+    def ident(self):
+        start = self.i
+        while self.i < len(self.s) and self.s[self.i] in _IDENT:
+            self.i += 1
+        return self.s[start:self.i]
+
+    def number(self):
+        start = self.i
+        if self.s[self.i] in "+-":
+            self.i += 1
+        while self.i < len(self.s) and (self.s[self.i].isdigit() or self.s[self.i] in ".eE+-"):
+            # stop a trailing exponent sign from swallowing the next entry
+            if self.s[self.i] in "+-" and self.s[self.i - 1] not in "eE":
+                break
+            self.i += 1
+        raw = self.s[start:self.i]
+        try:
+            return int(raw)
+        except ValueError:
+            return float(raw)
+
+    # -- containers ---------------------------------------------------
+    def array(self):
+        self.eat("[")
+        out = []
+        while True:
+            if self.peek() == "]":
+                self.i += 1
+                return out
+            out.append(self.value())
+            if self.peek() == ",":
+                self.i += 1
+
+    def obj(self):
+        self.eat("{")
+        out = {}
+        while True:
+            c = self.peek()
+            if c == "}":
+                self.i += 1
+                return out
+            key = self.string() if c in "\"'" else self.ident()
+            self.eat(":")
+            val = self.value()
+            if val is not SKIP:
+                out[key] = val
+            if self.peek() == ",":
+                self.i += 1
+
+    # -- any value ----------------------------------------------------
+    def value(self):
+        c = self.peek()
+        if c == "{":
+            return self.obj()
+        if c == "[":
+            return self.array()
+        if c in "\"'":
+            return self.concat(self.string())
+        if c.isdigit() or c in "+-.":
+            return self.number()
+        if c in _IDENT_START:
+            word = self.ident()
+            if word == "true":
+                return True
+            if word == "false":
+                return False
+            if word in ("null", "undefined"):
+                return None
+            if word in self.consts:
+                return self.concat(self.consts[word])
+            # an arrow function, a call, anything else: skip to the value's end
+            self.skip_rest()
+            return SKIP
+        raise JSParseError(f"unexpected {c!r} at {self.i}")
+
+    def concat(self, first):
+        """Fold `A + 'b' + C` into one string; a non-string operand aborts."""
+        out = first
+        while True:
+            save = self.i
+            if self.peek() != "+":
+                return out
+            self.i += 1
+            c = self.peek()
+            if c in "\"'":
+                out += self.string()
+            elif c in _IDENT_START:
+                word = self.ident()
+                if word not in self.consts:
+                    self.i = save
+                    return out
+                out += self.consts[word]
+            else:
+                self.i = save
+                return out
+
+    def skip_rest(self):
+        """Advance past a value we cannot represent, to its ',' or closing brace."""
+        depth = 0
+        while self.i < len(self.s):
+            c = self.s[self.i]
+            if c in "\"'":
+                self.string()
+                continue
+            if c in "([{":
+                depth += 1
+            elif c in ")]}":
+                if depth == 0:
+                    return
+                depth -= 1
+            elif c == "," and depth == 0:
+                return
+            self.i += 1
+
+
+def js_value(text, consts=None):
+    """Parse one JS literal (object or array) into Python."""
+    return _JS(text, consts).value()
+
+
+def js_literal(text, name):
+    """Return the source of `const <name> = <literal>`, brace-matched."""
+    for m in re.finditer(r"\bconst\s+" + re.escape(name) + r"\s*=\s*", text):
+        start = m.end()
+        if start >= len(text) or text[start] not in "{[":
+            continue
+        op = text[start]
+        cl = "}" if op == "{" else "]"
+        depth, i, q, esc = 0, start, None, False
+        while i < len(text):
+            c = text[i]
+            if q:
+                if esc:
+                    esc = False
+                elif c == "\\":
+                    esc = True
+                elif c == q:
+                    q = None
+            elif c in "\"'`":
+                q = c
+            elif c == op:
+                depth += 1
+            elif c == cl:
+                depth -= 1
+                if depth == 0:
+                    i += 1
+                    break
+            i += 1
+        return text[start:i]
+    return None
+
+
+def parse_registry(text, name, consts=None):
+    """Parse a top-level `const <name> = {...}` / `[...]` registry."""
+    lit = js_literal(text, name)
+    if lit is None:
+        return None
+    return js_value(lit, consts)
+
+
+def parse_prov(text):
+    """Indicator provenance: key -> [source, year, geography, direction, rationale].
+
+    PROV's source strings are built by concatenating three consts declared on
+    the lines above it, so those are resolved first.
+    """
+    consts = {}
+    for m in re.finditer(r"\b(HIES|BASIC|MET)\s*=\s*('(?:[^'\\]|\\.)*')", text):
+        consts[m.group(1)] = js_value(m.group(2))
+    return parse_registry(text, "PROV", consts) or {}

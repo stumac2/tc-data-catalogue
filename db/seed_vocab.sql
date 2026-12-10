@@ -48,5 +48,8 @@ insert into vocab_source (code, label, url) values
   ('worldpop','WorldPop', 'https://www.worldpop.org'),
   ('ghsl','GHSL built-up (EC JRC)', 'https://ghsl.jrc.ec.europa.eu'),
   ('esa-worldcover','ESA WorldCover', 'https://esa-worldcover.org'),
+  ('metmalaysia','Malaysian Meteorological Department (MetMalaysia)', 'https://www.met.gov.my'),
+  ('mida','Malaysian Investment Development Authority (MIDA)', 'https://www.mida.gov.my'),
+  ('st-energy','Energy Commission (Suruhanjaya Tenaga)', 'https://www.st.gov.my'),
   ('other','Other / unspecified', null)
 on conflict (code) do nothing;
