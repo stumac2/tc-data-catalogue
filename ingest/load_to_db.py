@@ -66,7 +66,12 @@ def load_records(cur, recs, auto_approve):
                   format=excluded.format, licence=excluded.licence, sensitivity=excluded.sensitivity,
                   availability=excluded.availability, origin=excluded.origin, unit=excluded.unit,
                   value_min=excluded.value_min, value_max=excluded.value_max,
-                  ai_confidence=excluded.ai_confidence, status=excluded.status,
+                  ai_confidence=excluded.ai_confidence,
+                  -- never walk a curator's decision back: a re-scan refreshes
+                  -- metadata, but a record that has been approved or archived
+                  -- keeps that status.
+                  status=case when dataset.status='draft'
+                              then excluded.status else dataset.status end,
                   updated_at=now()
                returning id""",
             {**{k: r.get(k) for k in (

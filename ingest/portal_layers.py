@@ -3,8 +3,13 @@
 
 Emits data/portal_records.json: one record per data layer the portal exposes —
 admin boundaries, the MKRPI/CVI index levels, the 8 earth-observation rasters,
-and the ~44 derived hex indicators. Each record carries a portal_layer_id so the
-two-way portal links (Step 8) can match. Load with load_to_db.py.
+the ~44 derived hex indicators, the 83 district resilience indicators, and the
+district and mukim demography series. Each record carries a portal_layer_id so
+the two-way portal links (Step 8) can match. Load with load_to_db.py.
+
+Not everything the portal holds is a dataset. The 7 LAYERS entries (RPI_core,
+Capacity, Vulnerability and the four domain scores) are the index levels already
+catalogued in section B, so they are deliberately not emitted again.
 
 Metadata here is a *draft* (status='draft', ai_confidence set): the AI enrich +
 curator approval step (Step 6) refines theme/source/year before publishing.
@@ -55,6 +60,63 @@ SOURCE_RULES = [
     ("gee",           ["flood", "landslide"]),
 ]
 
+# PROV's source strings name a publisher in prose; map that to a vocab_source
+# code. Order matters: "Forestry Department via DOSM" is published by DOSM.
+PUBLISHER_RULES = [
+    ("metmalaysia", ["meteorological department"]),
+    ("hansen",      ["global forest watch", "umd"]),
+    ("dosm",        ["dosm", "department of statistics"]),
+    ("think-city",  ["think city"]),
+    ("mida",        ["mida"]),
+    ("st-energy",   ["energy commission", "suruhanjaya tenaga"]),
+    ("other",       ["publisher not recorded"]),
+]
+
+# Where an IND column is the district aggregate of a hex layer but was named
+# differently, map it so the lineage edge can be drawn. Only genuine one-to-one
+# matches are listed: a different threshold or a different band of the same
+# upstream (lecz_below_5m vs lecz_below_10m, jrc_recurrence vs jrc_occurrence)
+# is its own measurement, not an aggregate, so it is deliberately left out.
+HEX_ALIAS = {
+    "burn_count":            "burn_count_2020_2023",
+    "burn_count_mean":       "burn_count_2020_2023",
+    "flood_duration_days":   "mean_flood_duration_days",
+    "flood_events":          "flood_event_count",
+    "flood_events_mean":     "flood_event_count",
+    "mean_annual_precip_mm": "annual_precip_mm",
+    "NO2_2023":              "mean_NO2_2023",
+    "human_modification":    "human_modification_index",
+    "nightlight_2014":       "avg_rad_2014",
+    "nightlight_2023":       "avg_rad_2023",
+    "nightlight_growth":     "nightlight_growth_2014_2023",
+    "built_surface_nres":    "built_surface",
+    "elevation_m":           "elevation",
+    "slope_deg":             "slope",
+    "travel_city_min":       "travel_time_to_city_min",
+    "travel_health_min":     "travel_time_to_healthcare_min",
+    "treecover_2000":        "treecover2000",
+}
+
+# IND column prefix -> (domain in M.meta, fallback COP when no keyword matches)
+DOMAIN_OF = {
+    "soc": ("Social",     "social"),
+    "eco": ("Economic",   "social"),
+    "phy": ("Physical",   "placemaking"),
+    "cli": ("Climate",    "climate"),
+}
+
+# DLAYERS has no vintage of its own. Each category tracks a different DOSM
+# series, so the reference year is inferred from the category and the records
+# carry a low ai_confidence to keep them out of auto-approval.
+DEMO_VINTAGE = {
+    "Population":   "2024",   # OpenDOSM district population estimates
+    "Ethnicity":    "2020",   # Census 2020
+    "Vital Stats":  "2024",   # DOSM vital statistics
+    "Income":       "2022",   # HIES 2022
+    "Housing":      "2020",   # Census 2020
+    "Age Structure":"2020",
+}
+
 
 def first_match(text, rules, default):
     text = text.lower()
@@ -80,6 +142,14 @@ def kw(*parts):
     return out[:8]
 
 
+def indicator_title(meta, domain, short):
+    """M.meta[domain] rows are [short_name, full_title, direction]."""
+    for row in meta.get(domain, []):
+        if row and row[0] == short:
+            return row[1]
+    return None
+
+
 def attribution_source(attr):
     a = attr.lower()
     for code, kws in [("landsat", ["landsat"]), ("sentinel-5p", ["sentinel-5p", "s5p"]),
@@ -96,6 +166,17 @@ def build(portal_path):
     gee = p.parse_gee_cols(t)
     raster = p.parse_raster(t)
     hexdesc = p.parse_hexgroups(t)
+
+    # district + mukim registries
+    prov = p.parse_prov(t)
+    M = p.parse_registry(t, "M") or {}
+    meta, units = M.get("meta", {}), M.get("units", {})
+    dlayers = p.parse_registry(t, "DLAYERS") or []
+    mkdlayers = p.parse_registry(t, "MKDLAYERS") or []
+    IND = p.parse_registry(t, "IND") or {}
+    ind_rows = list(IND.values())
+    ind_cols = list(ind_rows[0].keys()) if ind_rows else []
+    ind_missing = {c: sum(1 for r in ind_rows if r.get(c) is None) for c in ind_cols}
 
     records = []
 
@@ -170,6 +251,110 @@ def build(portal_path):
             availability="available", portal_layer_id="hx_" + col, origin="internal",
             unit=c["unit"] or None, value_min=c["mn"], value_max=c["mx"],
             ai_confidence=0.6, status="draft", geo=["MYS"], lineage=[]))
+
+    # ── E. District resilience indicators (the IND matrix) ──
+    # 160 districts x 83 indicator columns. Each column is a dataset; the
+    # matrix itself is not. 40 of the 83 have hand-written provenance in PROV;
+    # the other 43 are district aggregates of the hex layers from section D,
+    # so they inherit that layer's source and point back at it through lineage.
+    hex_by_col = {c: "hx_" + c for c in gee}
+    for col in ind_cols:
+        prefix = col.split("_", 1)[0]
+        domain, fallback_theme = DOMAIN_OF.get(prefix, ("Social", "social"))
+        short = col[len(prefix) + 1:]
+        title = indicator_title(meta, domain, short) or short.replace("_", " ")
+        unit = (units.get(col) or [""])[0].strip() or None
+        prv = prov.get(col)
+
+        # a column that is null across most districts is a gap, not a holding
+        missing = ind_missing.get(col, 0)
+        availability = "gap" if missing > len(ind_rows) / 2 else "available"
+        coverage = f" Populated for {len(ind_rows) - missing} of {len(ind_rows)} districts." \
+                   if missing else ""
+
+        if prv:
+            source_text, ref_year, geography, _direction, rationale = (list(prv) + [None] * 5)[:5]
+            src = first_match(source_text or "", PUBLISHER_RULES, "other")
+            ys, ye = years(str(ref_year or ""), source_text or "")
+            geo_note = f" Published at {geography}." if geography and geography != "District" else ""
+            desc = (f"{rationale} Source: {source_text} ({ref_year}).{geo_note}"
+                    f" Scored 0-1 on the portal for the {domain} domain of the "
+                    f"resilience index.{coverage}")
+            confidence = 0.85
+            origin = "internal" if src == "think-city" else "open"
+            sensitivity = "internal" if src == "think-city" else "public"
+            licence = "cc-by-4.0" if src == "think-city" else "gov-open"
+            lineage = []
+        else:
+            # district aggregate of a hex layer
+            gcol = short if short in gee else HEX_ALIAS.get(short)
+            hx = hex_by_col.get(gcol)
+            label = gee[gcol]["label"] if gcol in gee else title
+            src = first_match(col + " " + label, SOURCE_RULES, "gee")
+            ys, ye = years(col, label)
+            desc = (f"{label}, aggregated from the portal's hex grid to district level "
+                    f"and scored 0-1 for the {domain} domain of the resilience "
+                    f"index.{coverage}")
+            confidence = 0.6
+            origin = "internal"
+            sensitivity = "internal" if src == "think-city" else "public"
+            licence = "cc-by-4.0"
+            lineage = [("derived_from", hx)] if hx else []
+            if hx:
+                title = f"{label} (district aggregate)"
+
+        records.append(dict(
+            title=title,
+            description=desc,
+            theme=first_match(col + " " + title + " " + desc, THEME_RULES, fallback_theme),
+            keywords=kw(title, domain, "district", "indicator", "resilience"),
+            spatial_resolution="district", time_start=ys, time_end=ye,
+            update_frequency="annual", source_code=src, access_url=PORTAL_URL,
+            format="csv", licence=licence, sensitivity=sensitivity,
+            availability=availability, portal_layer_id="ind_" + col, origin=origin,
+            unit=unit, value_min=None, value_max=None, ai_confidence=confidence,
+            status="draft", geo=["MYS"], lineage=lineage))
+
+    # ── F. District demography (DLAYERS) ──
+    for d in dlayers:
+        cat = d.get("cat", "")
+        vintage = DEMO_VINTAGE.get(cat, "")
+        ys, ye = years(vintage)
+        records.append(dict(
+            title=d["title"],
+            description=f"{d['title']} by district, from DOSM. Mapped on the portal "
+                        f"under {cat or 'Demography'}.",
+            theme=first_match(d["k"] + " " + d["title"] + " " + cat, THEME_RULES, "social"),
+            keywords=kw(d["title"], cat, "demography", "district", "dosm"),
+            spatial_resolution="district", time_start=ys, time_end=ye,
+            update_frequency="annual", source_code="dosm",
+            access_url="https://open.dosm.gov.my", format="csv", licence="gov-open",
+            sensitivity="public", availability="available",
+            portal_layer_id="demo_" + d["k"], origin="open",
+            unit=(d.get("unit") or "").strip() or None,
+            value_min=None, value_max=None,
+            # the reference year is inferred from the category, not stated in
+            # the portal, so these stay below the auto-approve threshold
+            ai_confidence=0.55, status="draft", geo=["MYS"], lineage=[]))
+
+    # ── G. Mukim demography (MKDLAYERS, Census 2020) ──
+    for d in mkdlayers:
+        cat = d.get("cat", "")
+        ys, ye = years(d["title"])
+        records.append(dict(
+            title=f"{d['title'].replace(' (Census 2020)', '')} by mukim",
+            description=f"{d['title']}. One of the Census 2020 series the portal maps "
+                        f"at mukim level under {cat or 'Demography'}.",
+            theme=first_match(d["k"] + " " + d["title"] + " " + cat, THEME_RULES, "social"),
+            keywords=kw(d["title"], cat, "demography", "mukim", "census"),
+            spatial_resolution="mukim", time_start=ys, time_end=ye,
+            update_frequency="decennial", source_code="dosm",
+            access_url="https://open.dosm.gov.my", format="csv", licence="gov-open",
+            sensitivity="public", availability="available",
+            portal_layer_id=d["k"], origin="open",
+            unit=(d.get("unit") or "").strip() or None,
+            value_min=None, value_max=None, ai_confidence=0.85,
+            status="draft", geo=["MYS"], lineage=[]))
 
     # CVI composite lineage: derives from its three sub-indices
     for sub in ["hx_cvi_exposure", "hx_cvi_sensitivity", "hx_cvi_capacity"]:
