@@ -1,0 +1,5 @@
+.env
+__pycache__/
+*.pyc
+.DS_Store
+# data/gazetteer.json is a generated artifact; regenerate with ingest/seed_gazetteer.py

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Curator queue — Data Catalogue</title>
+<meta name="claude:search" content="The curator approval queue for the Think City data catalogue. Shows AI-drafted dataset records awaiting a human review, lowest confidence first, each with proposed theme, geography, year and source to approve or hold before publishing.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <span class="logo">think<b>CITY</b></span>
+  <span style="color:#c7d3e2;font-size:14px">Data Catalogue</span>
+  <nav><a href="index.html">Search</a><a href="curator.html" class="on">Curator queue</a></nav>
+</header>
+
+<div class="wrap">
+  <h1>Curator queue</h1>
+  <p class="sub">AI-drafted records awaiting approval. Lowest confidence first. Approve to publish; nothing here is auto-approved.</p>
+  <div id="demoBanner" class="banner" style="display:none">Demo mode — approvals are not saved. Connect Supabase for the live queue.</div>
+  <div id="keyBox" class="banner" style="display:none">
+    Curator access needs a privileged key (kept in this browser only, never committed).
+    <input id="srvKey" placeholder="service_role key" style="width:260px;padding:6px;margin-left:8px;border:1px solid #e4e9f0;border-radius:6px">
+    <button class="btn" onclick="saveKey()">Load queue</button>
+  </div>
+  <div class="count" id="count"></div>
+  <div id="queue"></div>
+</div>
+
+<script src="config.js"></script>
+<script src="app.js"></script>
+<script>
+let QUEUE=[];
+async function liveGet(path){
+  const key=sessionStorage.getItem('srv');
+  const r=await fetch(`${CFG.SUPABASE_URL}/rest/v1/${path}`,
+    {headers:{'apikey':key,'Authorization':`Bearer ${key}`}});
+  if(!r.ok) throw new Error(await r.text()); return r.json();
+}
+async function livePatch(id,body){
+  const key=sessionStorage.getItem('srv');
+  return fetch(`${CFG.SUPABASE_URL}/rest/v1/dataset?id=eq.${id}`,{method:'PATCH',
+    headers:{'apikey':key,'Authorization':`Bearer ${key}`,'Content-Type':'application/json',
+      'Prefer':'return=minimal'}, body:JSON.stringify(body)});
+}
+function saveKey(){ sessionStorage.setItem('srv',document.getElementById('srvKey').value); load(); }
+
+async function load(){
+  if(!LIVE){
+    document.getElementById('demoBanner').style.display='block';
+    const {records}=await loadDemo();
+    QUEUE=records.filter(r=>r.ai_confidence<0.8);      // simulate the draft queue
+  }else{
+    if(!sessionStorage.getItem('srv')){ document.getElementById('keyBox').style.display='block'; return; }
+    QUEUE=await liveGet('dataset?status=eq.draft&order=ai_confidence.asc.nullsfirst&select=*');
+  }
+  render();
+}
+function render(){
+  const q=document.getElementById('queue'), cnt=document.getElementById('count');
+  cnt.textContent=`${QUEUE.length} awaiting approval`;
+  if(!QUEUE.length){ q.innerHTML=`<div class="empty">Queue clear — nothing awaiting approval.</div>`; return; }
+  q.innerHTML=QUEUE.map((r,i)=>`<div class="queue-row" id="row-${i}">
+    <span class="conf">AI confidence ${r.ai_confidence==null?'—':Math.round(r.ai_confidence*100)+'%'}</span>
+    <h2 style="font-size:16px;margin:0 0 2px">${esc(r.title)}</h2>
+    <table>
+      <tr><td>Description</td><td>${esc(r.description||'')}</td></tr>
+      <tr><td>Theme (COP)</td><td>${esc(THEME_LABEL[r.theme]||r.theme||'—')}</td></tr>
+      <tr><td>Resolution</td><td>${esc(r.spatial_resolution||'—')}</td></tr>
+      <tr><td>Years</td><td>${(r.time_start||'—')} → ${(r.time_end||'—')}</td></tr>
+      <tr><td>Source</td><td>${esc(r.source_code||'—')}</td></tr>
+      <tr><td>Format</td><td>${esc(r.format||'—')}</td></tr>
+      <tr><td>Sensitivity</td><td>${esc(r.sensitivity||'—')} · licence ${esc(r.licence||'set by curator')}</td></tr>
+    </table>
+    <div class="keyline">portal_layer_id: ${esc(r.portal_layer_id||'(SharePoint / none)')} · origin ${esc(r.origin||'—')}</div>
+    <div class="actions" style="margin-top:10px">
+      <button class="btn primary" onclick="approve(${i})">Approve &amp; publish</button>
+      <button class="btn" onclick="hold(${i})">Hold</button>
+    </div></div>`).join('');
+}
+async function approve(i){
+  const r=QUEUE[i];
+  if(LIVE){ try{ await livePatch(r.id,{status:'approved'}); }catch(e){ alert('Failed: '+e.message); return; } }
+  QUEUE.splice(i,1); render();
+}
+function hold(i){ QUEUE.splice(i,1); render(); }
+load();
+</script>
+</body>
+</html>

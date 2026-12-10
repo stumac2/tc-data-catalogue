@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Think City Data Catalogue</title>
+<meta name="claude:search" content="A searchable data catalogue for Think City. Staff search in plain language and filter datasets by place, year, theme, resolution, format and source, then open the source or jump to the layer in the Analytics Portal. Looks like an open-data portal or data.gov catalogue. Also called a data repository or metadata catalogue.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <span class="logo">think<b>CITY</b></span>
+  <span style="color:#c7d3e2;font-size:14px">Data Catalogue</span>
+  <nav><a href="index.html" class="on">Search</a><a href="curator.html">Curator queue</a></nav>
+</header>
+
+<div class="wrap">
+  <h1>Find data across Think City</h1>
+  <p class="sub">Search in plain language — try “flood risk”, “temperature”, or “tree cover”. Then narrow by place, year or theme.</p>
+  <div id="demoBanner" class="banner" style="display:none">Demo mode — searching a bundled extract of the Analytics Portal. Connect Supabase in <code>config.js</code> for the live catalogue.</div>
+
+  <div class="searchbar">
+    <input id="q" placeholder="Search data… e.g. district data for 2020" autocomplete="off">
+    <button onclick="runSearch()">Search</button>
+  </div>
+  <div id="reqDone" class="banner" style="display:none;background:#e7f6f3;border-color:#c9ece6;color:#0b7d70">
+    Request submitted — the Analytics team will follow up.</div>
+
+  <div class="layout">
+    <aside class="facets">
+      <h3>Geography</h3>
+      <input id="f-geo" placeholder="state / district" autocomplete="off" list="geolist">
+      <datalist id="geolist"></datalist>
+      <div class="tip">Type a place — aliases like “Penang” resolve automatically.</div>
+      <h3>Year</h3>
+      <input id="f-year" type="number" placeholder="e.g. 2020" min="1990" max="2030">
+      <h3>Theme (COP)</h3><select id="f-theme"><option value="">All themes</option></select>
+      <h3>Resolution</h3><select id="f-res"><option value="">Any resolution</option></select>
+      <div class="tip">state · district · mukim · hex · raster · point</div>
+      <h3>Format</h3><select id="f-format"><option value="">Any format</option></select>
+      <h3>Source</h3><select id="f-source"><option value="">Any source</option></select>
+      <div style="margin-top:14px"><button class="btn" onclick="clearFacets()">Clear filters</button></div>
+    </aside>
+
+    <main>
+      <div class="count" id="count"></div>
+      <div id="results"></div>
+    </main>
+  </div>
+</div>
+
+<dialog id="reqModal" style="border:0;border-radius:14px;padding:22px;max-width:420px;box-shadow:0 10px 40px rgba(16,30,54,.25)">
+  <form onsubmit="submitRequest(event)">
+    <h2 style="margin:0 0 6px;font-size:18px">Request data</h2>
+    <p style="color:#51657c;font-size:14px;margin:0 0 14px">Tell us what you need — it routes to the Analytics team and helps prioritise what we add next.</p>
+    <label style="font-size:13px;color:#51657c">What data</label>
+    <input id="reqQuery" style="width:100%;padding:9px;border:1px solid #e4e9f0;border-radius:8px;margin:4px 0 10px">
+    <label style="font-size:13px;color:#51657c">Your name / team</label>
+    <input id="reqWho" style="width:100%;padding:9px;border:1px solid #e4e9f0;border-radius:8px;margin:4px 0 10px">
+    <label style="font-size:13px;color:#51657c">What for</label>
+    <input id="reqWhy" style="width:100%;padding:9px;border:1px solid #e4e9f0;border-radius:8px;margin:4px 0 14px">
+    <div style="display:flex;gap:8px;justify-content:flex-end">
+      <button type="button" class="btn" onclick="document.getElementById('reqModal').close()">Cancel</button>
+      <button class="btn primary" type="submit">Submit request</button>
+    </div>
+  </form>
+</dialog>
+
+<script src="config.js"></script>
+<script src="app.js"></script>
+<script>
+async function init(){
+  if(!LIVE) document.getElementById('demoBanner').style.display='block';
+  const f = await facetValues();
+  const opt=(v,l)=>`<option value="${v}">${l||v}</option>`;
+  document.getElementById('f-theme').insertAdjacentHTML('beforeend', f.themes.map(([c,l])=>opt(c,l)).join(''));
+  document.getElementById('f-res').insertAdjacentHTML('beforeend', f.resolutions.map(v=>opt(v)).join(''));
+  document.getElementById('f-format').insertAdjacentHTML('beforeend', f.formats.map(v=>opt(v)).join(''));
+  document.getElementById('f-source').insertAdjacentHTML('beforeend', f.sources.map(v=>opt(v)).join(''));
+  document.getElementById('geolist').innerHTML = f.places.map(p=>`<option value="${p.name}">`).join('');
+  runSearch();
+}
+async function runSearch(){
+  // resolve a typed place to a code
+  let geo=null; const gt=document.getElementById('f-geo').value.trim();
+  if(gt){ const hits=await resolvePlace(gt); if(hits[0]) geo=hits[0].code; }
+  const p={ q:document.getElementById('q').value, geo,
+    year:+document.getElementById('f-year').value||null,
+    theme:document.getElementById('f-theme').value, resolution:document.getElementById('f-res').value,
+    format:document.getElementById('f-format').value, source:document.getElementById('f-source').value };
+  let rows=[]; try{ rows=await search(p); }catch(e){ console.error(e); }
+  const res=document.getElementById('results'), cnt=document.getElementById('count');
+  if(!rows.length){
+    cnt.textContent='';
+    res.innerHTML=`<div class="empty">No dataset matches that yet.<br>
+      <button class="btn warn" onclick="openRequest('')">Request this data</button></div>`;
+    return;
+  }
+  cnt.textContent=`${rows.length} dataset${rows.length>1?'s':''}`;
+  res.innerHTML=rows.map(card).join('');
+}
+document.getElementById('q').addEventListener('keydown',e=>{if(e.key==='Enter')runSearch();});
+['f-year','f-theme','f-res','f-format','f-source','f-geo'].forEach(id=>
+  document.getElementById(id).addEventListener('change',runSearch));
+function clearFacets(){['f-geo','f-year','f-theme','f-res','f-format','f-source'].forEach(id=>document.getElementById(id).value='');runSearch();}
+init();
+</script>
+</body>
+</html>

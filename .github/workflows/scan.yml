@@ -1,0 +1,40 @@
+name: catalogue-scan
+# Scheduled maintenance for the catalogue — no server needed.
+on:
+  schedule:
+    - cron: '0 20 * * *'    # daily 04:00 MYT — link-health
+    - cron: '0 20 * * 0'    # weekly Sun 04:00 MYT — SharePoint re-crawl
+  workflow_dispatch:         # allow manual runs
+
+jobs:
+  link-health:
+    if: github.event_name == 'workflow_dispatch' || github.event.schedule == '0 20 * * *'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install -r requirements.txt
+      - run: python scan/link_check.py
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+
+  sharepoint-recrawl:
+    if: github.event_name == 'workflow_dispatch' || github.event.schedule == '0 20 * * 0'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install -r requirements.txt
+      - run: python scan/sharepoint_crawl.py
+        env:
+          DATABASE_URL:        ${{ secrets.DATABASE_URL }}
+          GRAPH_TENANT_ID:     ${{ secrets.GRAPH_TENANT_ID }}
+          GRAPH_CLIENT_ID:     ${{ secrets.GRAPH_CLIENT_ID }}
+          GRAPH_CLIENT_SECRET: ${{ secrets.GRAPH_CLIENT_SECRET }}
+          SHAREPOINT_SITE_ID:  ${{ secrets.SHAREPOINT_SITE_ID }}
+      - run: python ingest/ai_enrich.py
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          LLM_API_KEY:  ${{ secrets.LLM_API_KEY }}
