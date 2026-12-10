@@ -344,6 +344,43 @@ RECORDS = [
         keywords=["land use", "planmalaysia", "iplan", "restricted", "unverified"],
         update_frequency="unknown", availability="restricted", confidence=0.50),
 
+    # ── Placeholders: known to be needed, not yet held ──────────────────────
+
+    rec("hydrosheds:hydrobasins_my", 2,
+        "River basin boundaries, Malaysia (HydroBASINS)",
+        "PLACEHOLDER - RECORDED AS A GAP, NOT YET INGESTED. "
+        "Nested drainage basin polygons derived from HydroSHEDS, available globally at "
+        "twelve levels of nesting; levels 6 and 7 are the usual choice for national work. "
+        "No basin, watershed or catchment layer exists anywhere in the portal or the "
+        "Atlas, which for a flood-exposed country is the most conspicuous gap in the "
+        "catalogue. It is needed because the index treats 160 districts as independent "
+        "when flooding propagates along drainage, not along administrative boundaries. "
+        "Distributed under the HydroSHEDS licence, which permits non-commercial and "
+        "commercial use with attribution; confirm the current terms before redistribution. "
+        "To fill: fetch from data.hydrosheds.org, clip to Malaysia, and decide whether "
+        "basins enter as a base layer or as a unit of analysis in their own right.",
+        "climate", None, "hydrosheds",
+        "https://www.hydrosheds.org/products/hydrobasins",
+        "shp", "unknown",
+        keywords=["river basin", "watershed", "catchment", "hydrology", "placeholder", "gap"],
+        update_frequency="per release", availability="gap", confidence=0.80),
+
+    rec("did:river_basins_my", 3,
+        "River basin boundaries, Malaysia (DID)",
+        "PLACEHOLDER - RECORDED AS A GAP, NOT YET HELD. "
+        "The Department of Irrigation and Drainage holds Malaysia's authoritative river "
+        "basin delineation, used for national flood management and water resource "
+        "planning. It is the correct source for anything operational, where HydroBASINS "
+        "is a modelled global derivative that will not match DID's official boundaries. "
+        "Not published as open data; access needs an approach to the department. "
+        "Catalogued now so the Atlas records what exists rather than only what Think City "
+        "can reach.",
+        "climate", None, "did",
+        "https://www.water.gov.my",
+        "other", "restricted",
+        keywords=["river basin", "did", "drainage", "authoritative", "placeholder", "restricted"],
+        update_frequency="unknown", availability="restricted", confidence=0.50),
+
     rec("mygdi:geospatial", 3,
         "MyGDI national geospatial data infrastructure",
         "The formal route to authoritative cadastral and topographic layers through the "
