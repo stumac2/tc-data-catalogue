@@ -52,37 +52,44 @@ def main():
         "",
     ]
 
-    for r in recs:
-        vals = ",".join(q(r.get(c)) for c in COLS)
-        out.append(
-            f"insert into dataset ({', '.join(COLS)})\nvalues ({vals})\n"
-            "on conflict (portal_layer_id) do update set\n"
-            "  " + ",\n  ".join(f"{c}=excluded.{c}" for c in COLS if c != "status") + ",\n"
-            "  status=case when dataset.status='draft' then excluded.status else dataset.status end,\n"
-            "  updated_at=now();"
-        )
+    # One multi-row insert rather than 184 statements: the per-record
+    # on-conflict block is identical, and repeating it makes a file too large
+    # to paste comfortably into the Supabase SQL editor.
+    update_set = ",\n  ".join(f"{c}=excluded.{c}" for c in COLS if c != "status")
+    rows = ",\n  ".join("(" + ",".join(q(r.get(c)) for c in COLS) + ")" for r in recs)
+    out.append(
+        f"insert into dataset ({', '.join(COLS)}) values\n  {rows}\n"
+        "on conflict (portal_layer_id) do update set\n"
+        f"  {update_set},\n"
+        "  status=case when dataset.status='draft' then excluded.status else dataset.status end,\n"
+        "  updated_at=now();"
+    )
 
     # geography tags
     out.append("\n-- geography tags")
-    for r in recs:
-        for gc in r.get("geo", []):
-            out.append(
-                "insert into dataset_geo (dataset_id, geo_code)\n"
-                f"select id, {q(gc)} from dataset where portal_layer_id={q(r['portal_layer_id'])}\n"
-                "on conflict do nothing;"
-            )
+    pairs = sorted({(r["portal_layer_id"], gc) for r in recs for gc in r.get("geo", [])})
+    if pairs:
+        vals = ",\n  ".join(f"({q(lid)},{q(gc)})" for lid, gc in pairs)
+        out.append(
+            "insert into dataset_geo (dataset_id, geo_code)\n"
+            f"select d.id, v.geo_code from dataset d\n"
+            f"  join (values\n  {vals}\n  ) as v(layer_id, geo_code) on v.layer_id = d.portal_layer_id\n"
+            "on conflict do nothing;"
+        )
 
     # lineage, resolved by portal_layer_id on both sides
     out.append("\n-- lineage")
-    for r in recs:
-        for rel, target in r.get("lineage", []):
-            out.append(
-                "insert into dataset_lineage (dataset_id, relates_to, relation)\n"
-                "select d.id, t.id, " + q(rel) + " from dataset d, dataset t\n"
-                f" where d.portal_layer_id={q(r['portal_layer_id'])}"
-                f" and t.portal_layer_id={q(target)}\n"
-                "on conflict do nothing;"
-            )
+    edges = sorted({(r["portal_layer_id"], t, rel) for r in recs for rel, t in r.get("lineage", [])})
+    if edges:
+        vals = ",\n  ".join(f"({q(a)},{q(b)},{q(rel)})" for a, b, rel in edges)
+        out.append(
+            "insert into dataset_lineage (dataset_id, relates_to, relation)\n"
+            "select d.id, t.id, v.relation from\n"
+            f"  (values\n  {vals}\n  ) as v(layer_id, target_id, relation)\n"
+            "  join dataset d on d.portal_layer_id = v.layer_id\n"
+            "  join dataset t on t.portal_layer_id = v.target_id\n"
+            "on conflict do nothing;"
+        )
 
     out += ["", "commit;", ""]
     os.makedirs(os.path.dirname(args.out) or ".", exist_ok=True)
