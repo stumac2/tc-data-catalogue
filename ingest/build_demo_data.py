@@ -21,10 +21,18 @@ DROP = {"lineage"}
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--records", default="data/portal_records.json")
+    ap.add_argument("--also", action="append", default=[],
+                    help="extra record files to merge in, e.g. the external sources")
     ap.add_argument("--out", default="web/demo-data.json")
     args = ap.parse_args()
 
     recs = json.load(open(args.records, encoding="utf-8"))
+    for extra in args.also:
+        recs = recs + json.load(open(extra, encoding="utf-8"))
+    # the portal scan does not set catalogue_class - the column's default does
+    # that in the database - so fill it here for the offline copy and its facets
+    for r in recs:
+        r.setdefault("catalogue_class", "portal")
     places = []
     if os.path.exists(args.out):
         places = json.load(open(args.out, encoding="utf-8")).get("places", [])

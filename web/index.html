@@ -52,6 +52,8 @@
       <div class="tip">state · district · mukim · hex · raster · point</div>
       <h3>Format</h3><select id="f-format"><option value="">Any format</option></select>
       <h3>Source</h3><select id="f-source"><option value="">Any source</option></select>
+      <h3>Record type</h3><select id="f-class"><option value="">Portal layers and published sources</option></select>
+      <div class="tip">Whether Think City holds the data, or it is published elsewhere.</div>
       <div style="margin-top:14px"><button class="btn" onclick="clearFacets()">Clear filters</button></div>
     </aside>
 
@@ -90,6 +92,7 @@ async function init(){
   document.getElementById('f-res').insertAdjacentHTML('beforeend', f.resolutions.map(v=>opt(v)).join(''));
   document.getElementById('f-format').insertAdjacentHTML('beforeend', f.formats.map(v=>opt(v)).join(''));
   document.getElementById('f-source').insertAdjacentHTML('beforeend', f.sources.map(v=>opt(v)).join(''));
+  document.getElementById('f-class').insertAdjacentHTML('beforeend', f.classes.map(([c,l])=>opt(c,l)).join(''));
   document.getElementById('geolist').innerHTML = f.places.map(p=>`<option value="${p.name}">`).join('');
   runSearch();
 }
@@ -100,7 +103,8 @@ async function runSearch(){
   const p={ q:document.getElementById('q').value, geo,
     year:+document.getElementById('f-year').value||null,
     theme:document.getElementById('f-theme').value, resolution:document.getElementById('f-res').value,
-    format:document.getElementById('f-format').value, source:document.getElementById('f-source').value };
+    format:document.getElementById('f-format').value, source:document.getElementById('f-source').value,
+    cls:document.getElementById('f-class').value };
   let rows=[]; try{ rows=await search(p); }catch(e){ console.error(e); }
   const res=document.getElementById('results'), cnt=document.getElementById('count');
   if(!rows.length){
@@ -114,15 +118,15 @@ async function runSearch(){
   res.innerHTML=rows.map(card).join('');
 }
 document.getElementById('q').addEventListener('keydown',e=>{if(e.key==='Enter')runSearch();});
-['f-year','f-theme','f-res','f-format','f-source','f-geo'].forEach(id=>
+['f-year','f-theme','f-res','f-format','f-source','f-class','f-geo'].forEach(id=>
   document.getElementById(id).addEventListener('change',runSearch));
 function showingAll(){
   return !document.getElementById('q').value.trim() &&
-    ['f-geo','f-year','f-theme','f-res','f-format','f-source']
+    ['f-geo','f-year','f-theme','f-res','f-format','f-source','f-class']
       .every(id=>!document.getElementById(id).value);
 }
 function browseAll(){ document.getElementById('q').value=''; clearFacets(); }
-function clearFacets(){['f-geo','f-year','f-theme','f-res','f-format','f-source'].forEach(id=>document.getElementById(id).value='');runSearch();}
+function clearFacets(){['f-geo','f-year','f-theme','f-res','f-format','f-source','f-class'].forEach(id=>document.getElementById(id).value='');runSearch();}
 init();
 </script>
 </body>

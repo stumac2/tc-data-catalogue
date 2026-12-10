@@ -97,3 +97,6 @@ h1{font-family:'Roboto',sans-serif;font-size:23px;margin:4px 0 2px;color:var(--n
 .queue-row td{padding:3px 6px;border-bottom:1px solid var(--line-2)}
 .queue-row td:first-child{color:var(--ink-3);width:140px}
 .keyline{font-size:12px;color:var(--ink-3);margin-top:8px}
+
+/* Published sources (not held in the Analytics Portal) */
+.chip.cls-ext{background:#eef2ff;color:#3730a3;border-color:#c7d2fe}

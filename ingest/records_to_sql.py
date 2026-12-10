@@ -36,20 +36,38 @@ def q(v):
     return "'" + str(v).replace("'", "''") + "'"
 
 
-COLS = ["title", "description", "theme", "keywords", "spatial_resolution",
-        "time_start", "time_end", "update_frequency", "source_code", "access_url",
-        "format", "licence", "sensitivity", "availability", "portal_layer_id",
-        "origin", "unit", "value_min", "value_max", "ai_confidence", "status"]
+BASE_COLS = ["title", "description", "theme", "keywords", "spatial_resolution",
+             "time_start", "time_end", "update_frequency", "source_code", "access_url",
+             "format", "licence", "sensitivity", "availability", "portal_layer_id",
+             "origin", "unit", "value_min", "value_max", "ai_confidence", "status"]
 
-UPDATE_SET = ",\n  ".join(f"{c}=excluded.{c}" for c in COLS if c != "status") + \
-    ",\n  status=case when dataset.status='draft' then excluded.status else dataset.status end," \
-    "\n  updated_at=now()"
+# External records have no portal layer, so they upsert on external_key instead
+# and carry catalogue_class. Portal records leave both columns alone: the table
+# default fills catalogue_class, and external_key stays null, which a unique
+# index treats as distinct.
+EXTRA_FOR = {"external_key": ["external_key", "catalogue_class"]}
+
+COLS = list(BASE_COLS)
+KEY = "portal_layer_id"
+
+
+def set_key(key):
+    """Choose the natural key, and the columns that go with it."""
+    global COLS, KEY, UPDATE_SET
+    KEY = key
+    COLS = BASE_COLS + EXTRA_FOR.get(key, [])
+    UPDATE_SET = ",\n  ".join(f"{c}=excluded.{c}" for c in COLS if c != "status") + \
+        ",\n  status=case when dataset.status='draft' then excluded.status else dataset.status end," \
+        "\n  updated_at=now()"
+
+
+set_key("portal_layer_id")
 
 
 def dataset_stmt(rows):
     return (f"insert into dataset ({', '.join(COLS)}) values\n  "
             + ",\n  ".join(rows)
-            + f"\non conflict (portal_layer_id) do update set\n  {UPDATE_SET};")
+            + f"\non conflict ({KEY}) do update set\n  {UPDATE_SET};")
 
 
 def chunk(rows, overhead):
@@ -72,18 +90,24 @@ def main():
     ap.add_argument("--only", help="comma-separated portal_layer_ids: emit just these, "
                                    "for catching up a part whose paste was cut short")
     ap.add_argument("--prefix", default="part", help="output file prefix")
+    ap.add_argument("--key", default="portal_layer_id",
+                    choices=["portal_layer_id", "external_key"],
+                    help="natural key to upsert on; external_key for records that "
+                         "are not portal layers")
     ap.add_argument("--max-chars", type=int, default=_DEFAULT_MAX,
                     help=f"characters per part (default {_DEFAULT_MAX}; the editor's hard "
                          "limit is 20,000, but pastes can be cut shorter)")
     args = ap.parse_args()
 
     globals()["MAX_CHARS"] = args.max_chars
+    set_key(args.key)
+    key = args.key
 
     recs = json.load(open(args.records, encoding="utf-8"))
     if args.only:
         want = {i.strip() for i in args.only.split(",") if i.strip()}
-        recs = [r for r in recs if r["portal_layer_id"] in want]
-        missing = want - {r["portal_layer_id"] for r in recs}
+        recs = [r for r in recs if r[key] in want]
+        missing = want - {r[key] for r in recs}
         if missing:
             raise SystemExit("not in records: " + ", ".join(sorted(missing)))
     os.makedirs(args.outdir, exist_ok=True)
@@ -105,8 +129,8 @@ def main():
         parts.append((f"{len(batch)} dataset records", body))
 
     # geo tags and lineage, resolved by portal_layer_id, after every record exists
-    pairs = sorted({(r["portal_layer_id"], g) for r in recs for g in r.get("geo", [])})
-    edges = sorted({(r["portal_layer_id"], t, rel)
+    pairs = sorted({(r[key], g) for r in recs for g in r.get("geo", [])})
+    edges = sorted({(r[key], t, rel)
                     for r in recs for rel, t in r.get("lineage", [])})
     tail = []
     if pairs:
@@ -114,13 +138,13 @@ def main():
         tail.append("insert into dataset_geo (dataset_id, geo_code)\n"
                     "select d.id, v.geo_code from dataset d\n"
                     f"  join (values\n  {vals}\n  ) as v(layer_id, geo_code)"
-                    " on v.layer_id = d.portal_layer_id\non conflict do nothing;")
+                    f" on v.layer_id = d.{key}\non conflict do nothing;")
     if edges:
         vals = ",\n  ".join(f"({q(a)},{q(b)},{q(rel)})" for a, b, rel in edges)
         tail.append("insert into dataset_lineage (dataset_id, relates_to, relation)\n"
                     f"select d.id, t.id, v.relation from\n  (values\n  {vals}\n"
                     "  ) as v(layer_id, target_id, relation)\n"
-                    "  join dataset d on d.portal_layer_id = v.layer_id\n"
+                    f"  join dataset d on d.{key} = v.layer_id\n"
                     "  join dataset t on t.portal_layer_id = v.target_id\n"
                     "on conflict do nothing;")
 
