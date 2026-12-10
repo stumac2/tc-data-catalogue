@@ -145,7 +145,12 @@ def main():
                     f"select d.id, t.id, v.relation from\n  (values\n  {vals}\n"
                     "  ) as v(layer_id, target_id, relation)\n"
                     f"  join dataset d on d.{key} = v.layer_id\n"
+                    # a lineage target may be a portal layer or another record
+                    # in this same batch, so resolve it on either key. Joining
+                    # portal_layer_id alone silently dropped every edge between
+                    # two external records.
                     "  join dataset t on t.portal_layer_id = v.target_id\n"
+                    "                 or t.external_key   = v.target_id\n"
                     "on conflict do nothing;")
 
     for t in tail:
