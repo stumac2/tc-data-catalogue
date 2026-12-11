@@ -39,6 +39,25 @@
   <div id="reqDone" class="banner" style="display:none;background:#e7f6f3;border-color:#c9ece6;color:#0b7d70">
     Request submitted — the Analytics team will follow up.</div>
 
+  <!-- Narrative search. Sits under the keyword search, not in place of it:
+       keyword search is deterministic and stays that way for anyone who
+       already knows what they want. -->
+  <section class="ask" id="ask">
+    <div class="ask-head">
+      <h2>Not sure what you need?</h2>
+      <p>Describe what you want to find out and we will work out which data shows it —
+         for example <em>“how exposed is Semporna to flooding”</em> or
+         <em>“I need to show that housing in the east coast is overcrowded”</em>.</p>
+    </div>
+    <div class="ask-bar">
+      <textarea id="askInput" rows="1" onkeydown="askKey(event)"
+        placeholder="I want to know…" autocomplete="off"></textarea>
+      <button onclick="askSend()">Ask</button>
+      <button id="askReset" class="secondary" hidden onclick="askReset()">Start again</button>
+    </div>
+    <div id="askThread" class="ask-thread" hidden></div>
+  </section>
+
   <div class="layout">
     <aside class="facets">
       <h3>Geography</h3>
@@ -83,6 +102,7 @@
 
 <script src="config.js"></script>
 <script src="app.js"></script>
+<script src="ask.js"></script>
 <script>
 async function init(){
   if(!LIVE) document.getElementById('demoBanner').style.display='block';

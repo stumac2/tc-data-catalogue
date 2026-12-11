@@ -77,3 +77,63 @@ cd web && python3 -m http.server 8777    # open http://localhost:8777
 Schema validated on Postgres 16; extraction + load + search proven end-to-end against the real
 portal. Pending inputs before a live run: the Analytics SharePoint site id, the Entra app, an
 LLM key, and a named curator (see the Phase 0 Runbook, "Prerequisites").
+
+## Narrative search (prototype)
+
+Lets someone describe what they want to find out — "how exposed is Semporna to
+flooding" — and get catalogue records back, with one clarifying question first
+where the answer genuinely depends on it. It sits under the keyword search, not
+in place of it: keyword search is deterministic and stays that way.
+
+**No vector database.** The catalogue is ~212 records; title plus description
+for all of them is roughly 20k tokens, which fits in one prompt. Embeddings and
+retrieval exist to find twenty documents among two hundred thousand, which is
+not the problem here. The whole catalogue goes in a cached system prompt, so
+the model also sees what is *missing* — something a top-k retriever cannot do.
+
+### Deploying it
+
+1. **Rate limiting first.** `db/migrate_ask.sql` creates `ask_usage` and the
+   `ask_bump` function. Run it before the function goes live: the endpoint
+   calls a paid model and the anon key is public, so an unprotected one is an
+   open proxy. IP addresses are hashed, never stored.
+
+2. **Deploy the function.**
+   ```
+   supabase functions deploy ask --project-ref <ref>
+   ```
+
+3. **Set its secrets.** The model key lives here and nowhere else — never in
+   `web/config.js`, which ships to the browser.
+   ```
+   supabase secrets set ANTHROPIC_API_KEY=sk-ant-...
+   supabase secrets set ASK_ALLOWED_ORIGINS=https://stumac2.github.io
+   supabase secrets set ASK_DAILY_CAP=200        # optional, per IP per day
+   supabase secrets set ASK_MODEL=claude-sonnet-5-5   # optional
+   ```
+   `SUPABASE_URL`, `SUPABASE_ANON_KEY` and `SUPABASE_SERVICE_ROLE_KEY` are
+   injected automatically.
+
+4. **Point the UI at it.** Put the function URL in `ASK_URL` in
+   `web/config.js`. Left empty, the box tells the user narrative search is off
+   rather than failing silently.
+
+### What it will and will not do
+
+The model returns record *keys*, never prose describing a dataset, and every
+key is checked against the catalogue before anything renders. A key it invents
+is dropped. That one constraint removes the main failure mode.
+
+It only knows what the catalogue says, so the descriptions are the product. A
+record whose description carries its coverage limits — "76 of 160 districts,
+because NAPIC reports Sarawak by Bahagian" — will be recommended well and
+caveated correctly. A record with a one-line description will not.
+
+Costs scale with the catalogue, not with use: the catalogue block is cached, so
+after the first call each question costs roughly the length of the question and
+the answer.
+
+**Not yet tested against the live function.** The UI, the thread, the question
+step and the key validation were tested end to end against a mock. The edge
+function itself has never run — it needs Deno and an API key, neither of which
+was available where it was written. Expect to debug the first deploy.
