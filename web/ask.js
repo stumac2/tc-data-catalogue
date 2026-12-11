@@ -48,9 +48,32 @@ async function askSend(text){
   if(!q) return;
 
   if(!CFG.ASK_URL){
+    // Not an error, so it does not get the error styling: nothing has gone
+    // wrong, the feature simply is not connected. Someone typing a question
+    // has just shown they want it, which makes this the right moment to say
+    // what it would do and what switching it on involves.
     askEl('ask').hidden = false;
-    askBubble('error', 'Asking is not switched on for this site yet \u2014 the '
-      + 'keyword results below are unaffected.');
+    askBubble('off',
+      '<h3>Narrative search is not connected yet</h3>'
+    + '<p>The idea: instead of guessing which keyword the catalogue happens to use, '
+    + 'you describe what you want to find out \u2014 <em>\u201chow exposed is Semporna '
+    + 'to flooding\u201d</em> \u2014 and the Atlas reads that against every record it '
+    + 'holds. Where the answer genuinely depends on something you have not said, it '
+    + 'asks one question back. Then it returns the datasets that bear on it, with a '
+    + 'line on what each would actually tell you and where it falls short.</p>'
+    + '<p>That needs a language model connected through an API. The catalogue on its '
+    + 'own can only match words against words.</p>'
+    + '<ul>'
+    + '<li><b>Open models</b> can be run free or near enough, but are slower and '
+    + 'weaker at the part that matters here \u2014 picking the right record, and '
+    + 'saying plainly when the Atlas holds nothing that fits.</li>'
+    + '<li><b>Commercial models</b> answer in a few seconds and are markedly better '
+    + 'at that judgement.</li>'
+    + '<li><b>Cost is controllable.</b> It scales with questions asked, not with the '
+    + 'size of the catalogue, and a daily limit per person is already built in.</li>'
+    + '</ul>'
+    + '<p class="ask-off-foot">Keyword search is unaffected \u2014 your results are '
+    + 'below.</p>');
     return;
   }
 
