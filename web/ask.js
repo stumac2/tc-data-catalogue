@@ -4,7 +4,23 @@
 //
 // Depends on card(), esc() and CFG from app.js, which loads first.
 
-const ASK = { thread: [], busy: false };
+const ASK = { thread: [], busy: false, pending: false };
+
+/* Routing for the single search box. A few words are a keyword search; a
+   sentence is a question. The test is deliberately loose in one direction:
+   a sentence wrongly sent to keyword search just returns poor matches, while
+   keywords wrongly sent to the model cost money for a worse answer than the
+   index would have given. So it only calls the model when the input really
+   looks like prose. */
+const ASK_OPENERS = /^(how|what|where|which|why|when|who|is|are|does|do|can|could|should|i\s+(want|need|am|would)|show\s+me|tell\s+me|find\s+me|help\s+me)\b/i;
+function askLooksNarrative(v){
+  const s = (v||'').trim();
+  if(!s) return false;
+  if(s.includes('?')) return true;
+  if(ASK_OPENERS.test(s)) return true;
+  return s.split(/\s+/).length >= 6;
+}
+function askPending(){ return ASK.pending; }
 
 function askEl(id){ return document.getElementById(id); }
 
@@ -19,28 +35,28 @@ function askBubble(role, html){
 
 function askReset(){
   ASK.thread = [];
+  ASK.pending = false;
   askEl('askThread').innerHTML = '';
-  askEl('askThread').hidden = true;
-  askEl('askInput').value = '';
-  askEl('askReset').hidden = true;
+  askEl('ask').hidden = true;
+  const q = askEl('q');
+  if(q){ q.placeholder = 'Search or ask…'; }
 }
 
 async function askSend(text){
   if(ASK.busy) return;
-  const q = (text || askEl('askInput').value || '').trim();
+  const q = (text || '').trim();
   if(!q) return;
 
   if(!CFG.ASK_URL){
-    askEl('askThread').hidden = false;
-    askBubble('error', 'Narrative search is not switched on for this site yet. '
-      + 'The keyword search above still works.');
+    askEl('ask').hidden = false;
+    askBubble('error', 'Asking is not switched on for this site yet \u2014 the '
+      + 'keyword results below are unaffected.');
     return;
   }
 
   ASK.busy = true;
-  askEl('askThread').hidden = false;
-  askEl('askReset').hidden = false;
-  askEl('askInput').value = '';
+  ASK.pending = false;
+  askEl('ask').hidden = false;
   askBubble('user', esc(q));
   ASK.thread.push({role:'user', content:q});
 
@@ -63,8 +79,9 @@ async function askSend(text){
       thinking.className = 'ask-turn ask-bot';
       thinking.innerHTML = `<p class="ask-q">${esc(data.question)}</p>`;
       ASK.thread.push({role:'assistant', content:data.question});
-      askEl('askInput').placeholder = 'Your answer…';
-      askEl('askInput').focus();
+      ASK.pending = true;                     // next submit answers this, not a new search
+      const q1 = askEl('q');
+      if(q1){ q1.placeholder = 'Your answer\u2026'; q1.focus(); }
       return;
     }
 
@@ -86,7 +103,8 @@ async function askSend(text){
     thinking.innerHTML = html;
     ASK.thread.push({role:'assistant', content:(data.summary||'') + ' ' +
       data.picks.map(p=>p.key).join(', ')});
-    askEl('askInput').placeholder = 'Ask something else…';
+    const q2 = askEl('q');
+    if(q2){ q2.placeholder = 'Search or ask\u2026'; }
   }catch(err){
     thinking.className = 'ask-turn ask-error';
     thinking.innerHTML = 'Could not reach the search service. The keyword search above still works.';
@@ -117,4 +135,4 @@ async function askResolve(keys){
                        geo_codes:['MYS']}));
 }
 
-function askKey(e){ if(e.key === 'Enter' && !e.shiftKey){ e.preventDefault(); askSend(); } }
+

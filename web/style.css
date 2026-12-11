@@ -105,14 +105,11 @@ h1{font-family:'Roboto',sans-serif;font-size:23px;margin:4px 0 2px;color:var(--n
 /* ── narrative search ─────────────────────────────────────────────────── */
 .ask{margin:22px 0 4px;border:1px solid var(--line,#e2e5ea);border-radius:14px;
   background:#fbfcfe;padding:18px 18px 16px}
-.ask-head h2{font-size:16px;margin:0 0 4px}
-.ask-head p{margin:0 0 13px;font-size:13.5px;line-height:1.5;color:#5a6472;max-width:72ch}
-.ask-head em{font-style:normal;color:#30394a}
-.ask-bar{display:flex;gap:8px;align-items:flex-start}
-.ask-bar textarea{flex:1;font:inherit;font-size:14px;line-height:1.45;padding:10px 12px;
-  border:1px solid var(--line,#d8dde5);border-radius:9px;resize:vertical;min-height:42px;
-  background:#fff}
-.ask-bar textarea:focus{outline:2px solid #000F9F;outline-offset:-1px}
+.ask-bar-min{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 10px}
+.ask-tag{font-size:12px;font-weight:500;letter-spacing:.01em;color:#000F9F}
+.linkbtn{background:none;border:0;padding:0;font:inherit;font-size:12.5px;color:#5a6472;
+  text-decoration:underline;cursor:pointer}
+.linkbtn:hover{color:#16181c}
 .ask-thread{margin-top:14px;display:flex;flex-direction:column;gap:12px}
 .ask-turn{font-size:14px;line-height:1.55}
 .ask-user{align-self:flex-end;max-width:82%;background:#eef1fb;border-radius:12px 12px 2px 12px;
