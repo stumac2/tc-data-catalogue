@@ -30,7 +30,8 @@ function cors(origin: string | null) {
   const ok = origin && ALLOWED_ORIGINS.includes(origin);
   return {
     "Access-Control-Allow-Origin": ok ? origin! : ALLOWED_ORIGINS[0],
-    "Access-Control-Allow-Headers": "content-type",
+    // the browser sends the anon key too, so the preflight must admit it
+    "Access-Control-Allow-Headers": "content-type, authorization, apikey, x-client-info",
     "Access-Control-Allow-Methods": "POST, OPTIONS",
     "Vary": "Origin",
   };
