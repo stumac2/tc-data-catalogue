@@ -100,3 +100,35 @@ h1{font-family:'Roboto',sans-serif;font-size:23px;margin:4px 0 2px;color:var(--n
 
 /* Published sources (not held in the Analytics Portal) */
 .chip.cls-ext{background:#eef2ff;color:#3730a3;border-color:#c7d2fe}
+
+
+/* ── narrative search ─────────────────────────────────────────────────── */
+.ask{margin:22px 0 4px;border:1px solid var(--line,#e2e5ea);border-radius:14px;
+  background:#fbfcfe;padding:18px 18px 16px}
+.ask-head h2{font-size:16px;margin:0 0 4px}
+.ask-head p{margin:0 0 13px;font-size:13.5px;line-height:1.5;color:#5a6472;max-width:72ch}
+.ask-head em{font-style:normal;color:#30394a}
+.ask-bar{display:flex;gap:8px;align-items:flex-start}
+.ask-bar textarea{flex:1;font:inherit;font-size:14px;line-height:1.45;padding:10px 12px;
+  border:1px solid var(--line,#d8dde5);border-radius:9px;resize:vertical;min-height:42px;
+  background:#fff}
+.ask-bar textarea:focus{outline:2px solid #000F9F;outline-offset:-1px}
+.ask-thread{margin-top:14px;display:flex;flex-direction:column;gap:12px}
+.ask-turn{font-size:14px;line-height:1.55}
+.ask-user{align-self:flex-end;max-width:82%;background:#eef1fb;border-radius:12px 12px 2px 12px;
+  padding:9px 13px}
+.ask-bot{max-width:100%}
+.ask-error{color:#8a2b26;background:#fdeceb;border-radius:10px;padding:10px 13px}
+.ask-q{margin:0;font-weight:500}
+.ask-sum{margin:0 0 12px}
+.ask-none{margin:0;color:#5a6472}
+.ask-pick{margin:0 0 14px}
+.ask-why{margin:0 0 6px;font-size:13px;line-height:1.5;color:#3b4454;
+  border-left:3px solid #00C08B;padding-left:10px}
+.ask-dots{display:inline-flex;gap:4px}
+.ask-dots i{width:6px;height:6px;border-radius:50%;background:#9aa4b2;display:block;
+  animation:askb 1s infinite}
+.ask-dots i:nth-child(2){animation-delay:.15s}
+.ask-dots i:nth-child(3){animation-delay:.3s}
+@keyframes askb{0%,60%,100%{opacity:.25}30%{opacity:1}}
+@media(max-width:640px){.ask-bar{flex-wrap:wrap}.ask-bar button{flex:1}}
