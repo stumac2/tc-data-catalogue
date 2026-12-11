@@ -116,6 +116,18 @@ h1{font-family:'Roboto',sans-serif;font-size:23px;margin:4px 0 2px;color:var(--n
   padding:9px 13px}
 .ask-bot{max-width:100%}
 .ask-error{color:#8a2b26;background:#fdeceb;border-radius:10px;padding:10px 13px}
+.ask-off{background:#fff;border:1px solid var(--line,#e2e5ea);border-left:3px solid #000F9F;
+  border-radius:10px;padding:16px 18px 14px;max-width:none}
+.ask-off h3{margin:0 0 8px;font-size:15px;color:#16181c}
+.ask-off p{margin:0 0 10px;font-size:13.5px;line-height:1.55;color:#4a5260;max-width:76ch}
+.ask-off em{font-style:normal;color:#30394a}
+.ask-off ul{margin:0 0 10px;padding:0 0 0 2px;list-style:none;max-width:76ch}
+.ask-off li{position:relative;padding-left:15px;margin:0 0 7px;font-size:13.5px;
+  line-height:1.5;color:#4a5260}
+.ask-off li:before{content:'';position:absolute;left:0;top:7px;width:5px;height:5px;
+  border-radius:50%;background:#000F9F;opacity:.55}
+.ask-off b{color:#16181c;font-weight:600}
+.ask-off .ask-off-foot{margin:0;font-size:12.5px;color:#6b7482}
 .ask-q{margin:0;font-weight:500}
 .ask-sum{margin:0 0 12px}
 .ask-none{margin:0;color:#5a6472}
