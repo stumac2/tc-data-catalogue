@@ -63,8 +63,15 @@ async function askSend(text){
   const thinking = askBubble('bot', '<span class="ask-dots"><i></i><i></i><i></i></span>');
 
   try{
+    // Supabase verifies a JWT on edge functions by default, so the anon key
+    // goes in the Authorization header. It is already public (it is in this
+    // file's config), and sending it means the function works whether or not
+    // it was deployed with --no-verify-jwt.
     const r = await fetch(CFG.ASK_URL, {
-      method:'POST', headers:{'Content-Type':'application/json'},
+      method:'POST',
+      headers:{'Content-Type':'application/json',
+               'Authorization':`Bearer ${CFG.SUPABASE_ANON_KEY||''}`,
+               'apikey': CFG.SUPABASE_ANON_KEY||''},
       body: JSON.stringify({messages: ASK.thread})
     });
     const data = await r.json().catch(()=>({error:'bad response'}));
