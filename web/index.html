@@ -28,34 +28,26 @@
 
 <div class="wrap">
   <h1>Find data across Think City</h1>
-  <p class="sub">Search in plain language — try “flood risk”, “temperature”, or “tree cover”. Then narrow by place, year or theme.</p>
+  <p class="sub">Search or ask — type a few words like “flood risk”, or describe what you want to find
+     out: <em>“how exposed is Semporna to flooding”</em>. Then narrow by place, year or theme.</p>
   <div id="demoBanner" class="banner" style="display:none">Demo mode — searching a bundled extract of the Analytics Portal. Connect Supabase in <code>config.js</code> for the live catalogue.</div>
 
   <div class="searchbar">
-    <input id="q" placeholder="Search data… e.g. district data for 2020" autocomplete="off">
-    <button onclick="runSearch()">Search</button>
+    <input id="q" placeholder="Search or ask…" autocomplete="off">
+    <button onclick="submitQuery()">Search</button>
     <button class="secondary" onclick="browseAll()">Browse all data</button>
   </div>
   <div id="reqDone" class="banner" style="display:none;background:#e7f6f3;border-color:#c9ece6;color:#0b7d70">
     Request submitted — the Analytics team will follow up.</div>
 
-  <!-- Narrative search. Sits under the keyword search, not in place of it:
-       keyword search is deterministic and stays that way for anyone who
-       already knows what they want. -->
-  <section class="ask" id="ask">
-    <div class="ask-head">
-      <h2>Not sure what you need?</h2>
-      <p>Describe what you want to find out and we will work out which data shows it —
-         for example <em>“how exposed is Semporna to flooding”</em> or
-         <em>“I need to show that housing in the east coast is overcrowded”</em>.</p>
+  <!-- Narrative answer area. One box above drives both this and the keyword
+       results; see submitQuery(). -->
+  <section class="ask" id="ask" hidden>
+    <div class="ask-bar-min">
+      <span class="ask-tag">Answering your question</span>
+      <button id="askReset" class="linkbtn" onclick="askReset()">Clear</button>
     </div>
-    <div class="ask-bar">
-      <textarea id="askInput" rows="1" onkeydown="askKey(event)"
-        placeholder="I want to know…" autocomplete="off"></textarea>
-      <button onclick="askSend()">Ask</button>
-      <button id="askReset" class="secondary" hidden onclick="askReset()">Start again</button>
-    </div>
-    <div id="askThread" class="ask-thread" hidden></div>
+    <div id="askThread" class="ask-thread"></div>
   </section>
 
   <div class="layout">
@@ -137,7 +129,20 @@ async function runSearch(){
   cnt.textContent=`${showingAll()?'All ':''}${rows.length} dataset${rows.length>1?'s':''}`;
   res.innerHTML=rows.map(card).join('');
 }
-document.getElementById('q').addEventListener('keydown',e=>{if(e.key==='Enter')runSearch();});
+/* One box, two behaviours. runSearch() stays a pure keyword search because it
+   also fires on every facet change, and a dropdown must never call a paid
+   model. submitQuery() is the only path that can, and only on an explicit
+   Enter or Search click. */
+function submitQuery(){
+  const v = document.getElementById('q').value.trim();
+  runSearch();                               // always: instant, free, deterministic
+  if(!v) return;
+  if(askPending() || askLooksNarrative(v)){  // mid-conversation, or a sentence
+    askSend(v);
+    document.getElementById('q').value = '';
+  }
+}
+document.getElementById('q').addEventListener('keydown',e=>{if(e.key==='Enter')submitQuery();});
 ['f-year','f-theme','f-res','f-format','f-source','f-class','f-geo'].forEach(id=>
   document.getElementById(id).addEventListener('change',runSearch));
 function showingAll(){
