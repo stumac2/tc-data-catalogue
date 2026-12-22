@@ -215,6 +215,15 @@ function clearFacets(){['f-geo','f-year','f-theme','f-res','f-format','f-source'
             text:'The tour link under the search box is always there if you want it again.'}
   });
   window.__atlasTour=tour;
+  /* the portal's front door links here with ?tour=1. Wait for results to be
+     on screen first, so the steps that point at a record have one. */
+  if(/[?&]tour=1(&|$)/.test(location.search)){
+    var t0=Date.now();
+    (function go(){
+      if(document.getElementById('reqBtn')||Date.now()-t0>8000){ tour.start(); return; }
+      setTimeout(go,150);
+    })();
+  }
 })();
 
 init();
