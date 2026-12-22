@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sources — Data Atlas</title>
+<meta name="claude:search" content="Where the Think City Data Atlas gets its data: every source behind the catalogue, how many datasets come from each, and a link to the publisher.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="hdr-bar"></div>
+  <div class="hdr-row">
+    <div class="hdr-brand">
+      <a href="https://thinkcity.com.my" target="_blank" rel="noopener"><img class="tc-logo" src="tc-logo.png" alt="Think City"></a>
+      <span class="hdr-sep"></span>
+      <span class="app-name">Data Atlas</span>
+    </div>
+    <div class="hdr-right">
+      <nav class="subnav"><a href="index.html">Search</a><a href="sources.html" class="on">Sources</a><a href="curator.html">Curator queue</a></nav>
+      <nav class="switcher">
+        <span class="sw-item active">Data Atlas</span>
+        <a class="sw-item" href="https://stumac2.github.io/Analytics-Portal/" target="_blank" rel="noopener">Analytics Portal ↗</a>
+      </nav>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <h1>Where the data comes from</h1>
+  <p class="sub" id="srcLede">The Atlas draws on national statistics, government agencies, satellite
+     programmes, research institutes and Think City's own analysis. Each source below links to the
+     publisher, with the number of catalogue records drawn from it.</p>
+
+  <div id="srcTable"></div>
+</div>
+
+<script src="config.js"></script>
+<script src="app.js"></script>
+<script>
+async function loadSources(){
+  const box=document.getElementById('srcTable');
+  let rows=[], vocab=[];
+  try{
+    rows  = await search({q:'',geo:null,year:null,theme:'',resolution:'',format:'',source:'',cls:''});
+    /* sb() posts - fine for RPCs, wrong for a table read, where PostgREST
+       would read a POST as an insert. Plain GET instead. */
+    if(LIVE){
+      const r = await fetch(CFG.SUPABASE_URL+'/rest/v1/vocab_source?select=code,label,url',
+        {headers:{apikey:CFG.SUPABASE_ANON_KEY, Authorization:'Bearer '+CFG.SUPABASE_ANON_KEY}});
+      if(r.ok) vocab = await r.json();
+    }
+  }catch(e){
+    box.innerHTML='<div class="empty">Could not reach the catalogue just now.</div>'; return;
+  }
+  const byCode={}; vocab.forEach(v=>byCode[v.code]=v);
+  const counts={};
+  rows.forEach(r=>{ if(r.source_code) counts[r.source_code]=(counts[r.source_code]||0)+1; });
+  const list=Object.keys(counts).sort((a,b)=>counts[b]-counts[a]||a.localeCompare(b));
+
+  document.getElementById('srcLede').insertAdjacentHTML('beforeend',
+    ` <b>${rows.length} datasets from ${list.length} sources.</b>`);
+
+  box.innerHTML='<table class="src-tbl"><thead><tr><th>Source</th><th>Datasets</th><th></th></tr></thead><tbody>'+
+    list.map(code=>{
+      const v=byCode[code]||{};
+      const label=v.label||code;
+      const link=v.url?`<a href="${v.url}" target="_blank" rel="noopener">Visit ↗</a>`:'';
+      return `<tr><td><span class="src-name">${esc(label)}</span>
+                   <span class="src-code">${esc(code)}</span></td>
+                  <td class="src-n">${counts[code]}</td>
+                  <td>${link}</td></tr>`;
+    }).join('')+'</tbody></table>';
+}
+loadSources();
+</script>
+</body>
+</html>

@@ -30,6 +30,7 @@
   <h1>Find the data you need</h1>
   <p class="sub">Search or ask — type a few words like “flood risk”, or describe what you want to find
      out: <em>“how exposed is Semporna to flooding”</em>. Then narrow by place, year or theme.</p>
+  <p class="sub tour-hint">New here? <button type="button" class="linkbtn" id="atlasTourBtn">Take a 1-minute tour of the Data Atlas</button></p>
   <div id="demoBanner" class="banner" style="display:none">Demo mode — searching a bundled extract of the Analytics Portal. Connect Supabase in <code>config.js</code> for the live catalogue.</div>
 
   <div class="searchbar">
@@ -91,6 +92,7 @@
   </form>
 </dialog>
 
+<script src="tour.js"></script>
 <script src="config.js"></script>
 <script src="app.js"></script>
 <script src="ask.js"></script>
@@ -125,7 +127,11 @@ async function runSearch(){
       <button class="btn ghost" onclick="browseAll()">Browse all data</button></div>`;
     return;
   }
-  cnt.textContent=`${showingAll()?'All ':''}${rows.length} dataset${rows.length>1?'s':''}`;
+  /* Naming the number of sources matters: DOSM is 83 of 160 records, so
+     "All 160 datasets" alone reads as though the Atlas just mirrors DOSM. */
+  const nsrc=new Set(rows.map(r=>r.source_code).filter(Boolean)).size;
+  cnt.innerHTML=`${showingAll()?'All ':''}${rows.length} dataset${rows.length>1?'s':''}`+
+    (nsrc?` from <a href="sources.html" class="src-link">${nsrc} source${nsrc>1?'s':''}</a>`:'');
   res.innerHTML=rows.map(card).join('');
 }
 /* One box, two behaviours. runSearch() stays a pure keyword search because it
@@ -151,6 +157,62 @@ function showingAll(){
 }
 function browseAll(){ document.getElementById('q').value=''; clearFacets(); }
 function clearFacets(){['f-geo','f-year','f-theme','f-res','f-format','f-source','f-class'].forEach(id=>document.getElementById(id).value='');runSearch();}
+
+/* ---- Guided tour of the Atlas -------------------------------------------
+   Uses the shared engine in tour.js, the same one the Analytics Portal's
+   tour runs on. Written for two audiences: step one orients someone who has
+   never heard of Think City, and a colleague who already knows can press
+   Next straight through it. ------------------------------------------------ */
+(function atlasTour(){
+  if(typeof createTour!=='function') return;
+  var H=createTour.helpers;
+  var STEPS=[
+    {id:'what', target:'.hdr-brand', title:'What the Data Atlas is',
+     text:'A catalogue of the data Think City holds and uses for its urban work in Malaysia — '+
+          'census and statistics, satellite layers, hazard and heritage records, and the indicators '+
+          'behind the Analytics Portal. It records where each dataset came from and what you may do with it.',
+     action:'Read on when you are ready'},
+    {id:'search', target:'#q', title:'Search or ask',
+     text:'Type a few words like “flood risk”, or describe what you are after in a sentence. '+
+          'Keywords search the catalogue directly.',
+     action:'Type something and search',
+     arm:function(done){ return H.onClick('.searchbar button',done); }},
+    {id:'facets', target:'.facets', title:'Narrow it down',
+     text:'Filter by place, year, theme, resolution, format or source. Place names resolve from '+
+          'aliases, so “Penang” finds the right districts without you knowing the codes.',
+     action:'Set any one filter',
+     arm:function(done){ return H.onClick('.facets select, .facets input, .facets .btn',done); }},
+    {id:'record', target:'#results',   title:'Reading a record',
+     text:'Each record names its source, licence, geographic resolution and time span. '+
+          'Where Think City holds the layer there is a link straight into the Analytics Portal map; '+
+          'where the data is published elsewhere there is a link out to it.',
+     action:'Have a look at a record below'},
+    {id:'gaps', target:'#f-class', title:'Gaps are catalogued too',
+     text:'This is the part most catalogues leave out. The Atlas also records data Think City does '+
+          'not hold — marked as a gap, or restricted where it exists but cannot be shared. '+
+          'A search that finds nothing still tells you something.',
+     action:'Note the record type filter'},
+    {id:'request', target:'#results', title:'Ask for what is missing',
+     text:'When a search turns up nothing, the empty result offers a request form. It routes to the '+
+          'Analytics team and helps prioritise what gets added next — so a dead end becomes a signal.',
+     action:'Worth knowing for later'},
+    {id:'portal', target:'.switcher .sw-item[href*="Analytics-Portal"]', title:'From data to map',
+     text:'The Analytics Portal is where this data is mapped and scored — resilience, climate '+
+          'vulnerability, child-friendliness and the rest. The Atlas tells you what exists; '+
+          'the portal shows you what it looks like.',
+     action:'That is the tour — open the portal whenever you like'}
+  ];
+  var tour=createTour({
+    steps:STEPS,
+    lsKey:'atlas_tour_seen',
+    buttonId:'atlasTourBtn',
+    hiddenNote:'Not on screen just now — carry on',
+    finish:{title:'That is the Atlas',
+            text:'The tour link under the search box is always there if you want it again.'}
+  });
+  window.__atlasTour=tour;
+})();
+
 init();
 </script>
 </body>
