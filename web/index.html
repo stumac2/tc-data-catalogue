@@ -173,7 +173,8 @@ function clearFacets(){['f-geo','f-year','f-theme','f-res','f-format','f-source'
      action:'Read on when you are ready'},
     {id:'search', target:'#q', title:'Search or ask',
      text:'Type a few words like “flood risk”, or describe what you are after in a sentence. '+
-          'Keywords search the catalogue directly.',
+          'Keywords search the catalogue directly. If you are not sure, an AI assistant helps you '+
+          'work out what you need.',
      action:'Type something and search',
      arm:function(done){ return H.onClick('.searchbar button',done); }},
     {id:'facets', target:'.facets', title:'Narrow it down',
