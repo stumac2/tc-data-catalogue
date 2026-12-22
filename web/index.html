@@ -118,6 +118,7 @@ async function runSearch(){
     format:document.getElementById('f-format').value, source:document.getElementById('f-source').value,
     cls:document.getElementById('f-class').value };
   let rows=[]; try{ rows=await search(p); }catch(e){ console.error(e); }
+  try{ await sourceUrls(); }catch(e){}
   const res=document.getElementById('results'), cnt=document.getElementById('count');
   if(!rows.length){
     cnt.textContent='';
@@ -130,7 +131,8 @@ async function runSearch(){
      "All 160 datasets" alone reads as though the Atlas just mirrors DOSM. */
   const nsrc=new Set(rows.map(r=>r.source_code).filter(Boolean)).size;
   cnt.innerHTML=`${showingAll()?'All ':''}${rows.length} dataset${rows.length>1?'s':''}`+
-    (nsrc?` from <a href="sources.html" class="src-link">${nsrc} source${nsrc>1?'s':''}</a>`:'');
+    (nsrc?` from <a href="sources.html" class="src-link">${nsrc} source${nsrc>1?'s':''}</a>`:'')+
+    ` <span class="cnt-sep">\u00b7</span> <button type="button" id="reqBtn" class="linkbtn" onclick="openRequest(document.getElementById('q').value||'')">Can\u2019t find it? Request data</button>`;
   res.innerHTML=rows.map(card).join('');
 }
 /* One box, two behaviours. runSearch() stays a pure keyword search because it
@@ -192,10 +194,12 @@ function clearFacets(){['f-geo','f-year','f-theme','f-res','f-format','f-source'
           'not hold — marked as a gap, or restricted where it exists but cannot be shared. '+
           'A search that finds nothing still tells you something.',
      action:'Note the record type filter'},
-    {id:'request', target:'#results', title:'Ask for what is missing',
-     text:'When a search turns up nothing, the empty result offers a request form. It routes to the '+
-          'Analytics team and helps prioritise what gets added next — so a dead end becomes a signal.',
-     action:'Worth knowing for later'},
+    {id:'request', target:'#reqBtn', title:'Ask for what is missing',
+     text:'If the Atlas does not have it, say so. The request form routes to the Analytics team and '+
+          'helps prioritise what gets added next, so a dead end becomes a signal rather than nothing. '+
+          'Whatever you last searched for is carried into the form.',
+     action:'Open the request form',
+     arm:function(done){ return H.onClick('#reqBtn',done); }},
     {id:'portal', target:'.switcher .sw-item[href*="Analytics-Portal"]', title:'From data to map',
      text:'The Analytics Portal is where this data is mapped and scored — resilience, climate '+
           'vulnerability, child-friendliness and the rest. The Atlas tells you what exists; '+

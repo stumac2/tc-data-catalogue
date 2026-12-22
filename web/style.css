@@ -154,3 +154,5 @@ h1{font-family:'Roboto',sans-serif;font-size:23px;margin:4px 0 2px;color:var(--n
 .src-name{display:block;color:#1b2735}
 .src-code{display:block;font-size:11px;color:#8b97a6;font-family:ui-monospace,Menlo,monospace;margin-top:2px}
 .src-n{width:90px;font-variant-numeric:tabular-nums;color:#51657c}
+.cnt-sep{color:#c3ccd6;margin:0 2px}
+#reqBtn{font:inherit;color:#1a2bd6}

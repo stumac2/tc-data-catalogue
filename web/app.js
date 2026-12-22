@@ -13,6 +13,31 @@ async function sb(path, body){
   if(!r.ok) throw new Error(await r.text());
   return r.json();
 }
+/* 138 of 203 records carry the portal's own URL in access_url, so "Open
+   source" sent people to the Analytics Portal rather than to the publisher -
+   and sat next to an "Open in portal" button going to the same place. Until
+   those records carry a real upstream link, fall back to the source's own
+   site from vocab_source, which covers all but the single 'other' record. */
+var SRCURL=null;
+async function sourceUrls(){
+  if(SRCURL) return SRCURL;
+  SRCURL={};
+  if(LIVE){
+    try{
+      const r=await fetch(`${CFG.SUPABASE_URL}/rest/v1/vocab_source?select=code,url`,
+        {headers:{apikey:CFG.SUPABASE_ANON_KEY, Authorization:`Bearer ${CFG.SUPABASE_ANON_KEY}`}});
+      if(r.ok) (await r.json()).forEach(v=>{ if(v.url) SRCURL[v.code]=v.url; });
+    }catch(e){}
+  }
+  return SRCURL;
+}
+function sourceHref(r){
+  var u=r.access_url;
+  if(u && CFG.PORTAL_URL && u.replace(/\/$/,'')===CFG.PORTAL_URL.replace(/\/$/,'')){
+    u=(SRCURL&&SRCURL[r.source_code])||null;   /* portal link is not a source */
+  }
+  return u||null;
+}
 async function loadDemo(){ if(!DEMO){ DEMO = await (await fetch('demo-data.json')).json(); } return DEMO; }
 
 // ── search ──────────────────────────────────────────────────────────────────
@@ -81,8 +106,9 @@ function card(r){
   if(gap || restricted){
     actions += `<button class="btn warn" onclick="openRequest('${enc(r.title)}')">${
       restricted?'Request access':'Request this data'}</button>`;
-  } else if(r.access_url){
-    actions += `<a class="btn ghost" href="${r.access_url}" target="_blank" rel="noopener">Open source ↗</a>`;
+  } else {
+    const href=sourceHref(r);
+    if(href) actions += `<a class="btn ghost" href="${href}" target="_blank" rel="noopener">Open source ↗</a>`;
   }
   if(r.portal_layer_id){
     actions += `<a class="btn primary" target="_blank" rel="noopener"
